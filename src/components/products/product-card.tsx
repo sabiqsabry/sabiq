@@ -198,12 +198,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         )}
                     </div>
 
-                    {product.downloadNote && (
-                        <p className="text-xs text-neutral-400 dark:text-neutral-500 leading-relaxed">
-                            {product.downloadNote}
-                        </p>
-                    )}
-
                     {/* Developer + Privacy Policy */}
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-50 dark:border-neutral-800/50">
                         <p className="text-xs text-neutral-400 dark:text-neutral-600">
@@ -240,38 +234,6 @@ export function ProductCard({ product }: ProductCardProps) {
                 </ul>
             </div>
 
-            {product.builtWith && (
-                <div className="px-8 md:px-10 pb-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-600 mb-3">
-                        Built With
-                    </h3>
-                    <ul className="flex flex-wrap gap-2">
-                        {product.builtWith.map((tech) => (
-                            <li
-                                key={tech}
-                                className="px-3 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400"
-                            >
-                                {tech}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-
-            {product.related && (
-                <>
-                    <div className="border-t border-neutral-100 dark:border-neutral-800" />
-                    <div className="px-8 md:px-10 py-5 flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-neutral-600 dark:text-neutral-400">{product.related.text}</p>
-                        <a
-                            href={product.related.href}
-                            className="text-sm font-medium text-neutral-900 dark:text-neutral-50 hover:opacity-70 transition-opacity"
-                        >
-                            {product.related.label} &rarr;
-                        </a>
-                    </div>
-                </>
-            )}
         </motion.div>
         </div>
     )

@@ -24,12 +24,6 @@ export interface Product {
     developer: string;
     badge?: string; // e.g. "New", "Beta", "Coming Soon"
     comingSoon?: string; // text for upcoming platforms
-    /** Technology chips shown under Key Features */
-    builtWith?: string[];
-    /** Small print under the download buttons */
-    downloadNote?: string;
-    /** A pointer to a sibling product */
-    related?: { text: string; label: string; href: string };
     privacyPolicy?: string; // detailed privacy policy text
 }
 
@@ -39,20 +33,16 @@ export const products: Product[] = [
         name: "buddi",
         tagline: "A small companion in your menu bar.",
         description:
-            "buddi keeps the few tools you actually reach for in one small place: click its icon and a panel opens, and stays open while you work in other windows. It works on its own, with no account and no editor to install, and the download is under 2 MB. It is the panel from blankr. as an app of its own, and it is still growing.",
+            "buddi keeps the few tools you actually reach for in one small place: click its icon in your macOS menu bar or Windows system tray and a panel opens with quick notes, clipboard history, a system monitor, screen and audio recording, and a couple of utilities. No account, no editor to install. It is the panel from blankr. as an app of its own.",
         icon: "/products/buddi/icon.png",
         features: [
             "Quick Notes that save as you type",
-            "Clipboard History: searchable history of text, images and files, with pins, limits and excluded apps. Off until you turn it on",
-            "System Monitor: processor, memory, network, storage, graphics, battery, temperature and system details, with gauges and live charts. It reads the computer only while you are looking",
-            "Recorder: screen (all of it or an area, up to 1440p, an MP4 on your Desktop) or audio (your microphone, an M4A on your Desktop), with pause, resume and stop",
-            "Keep Awake stops the screen turning off and the computer sleeping; Cleaning Mode switches the keyboard off for up to five minutes while you wipe it",
-            "Liquid Glass look with System, Light or Dark and a Glass slider, on macOS and Windows 11",
-            "Light on resources: it uses no processor time while idle and reads the computer only while you look",
-            "Private: everything stays on your computer; no account, no network connections",
-            "Free downloads of 1.1 to 1.6 MB",
+            "Searchable Clipboard History for text, images and files",
+            "System Monitor for processor, memory, network, storage and battery",
+            "Screen and audio recorder, saved straight to your Desktop",
+            "Keep Awake and Cleaning Mode utilities",
+            "Private and light: no account, no network connections, under 2 MB",
         ],
-        builtWith: ["Rust", "AppKit (macOS)", "Win32 and Direct2D (Windows)", "SQLite", "ScreenCaptureKit", "Media Foundation"],
         platforms: ["mac", "windows"],
         downloads: [
             {
@@ -72,13 +62,6 @@ export const products: Product[] = [
                 external: true,
             },
         ],
-        downloadNote:
-            "Free. macOS 13 or later (Apple silicon and Intel), or Windows 10 or 11 (x64). Not signed with a paid developer certificate, so your system warns once on first launch: on macOS choose Open Anyway in System Settings > Privacy & Security; on Windows click More info > Run anyway. A portable Windows zip is on the GitHub releases page. The buttons always fetch the latest release.",
-        related: {
-            text: "If you also want a text editor, the same panel comes built into blankr. If you use blankr., you already have this panel inside it and don't need buddi.",
-            label: "See blankr.",
-            href: "#blankr",
-        },
         developer: "Sabiq Sabry - novusian",
     },
     {
@@ -86,20 +69,16 @@ export const products: Product[] = [
         name: "blankr.",
         tagline: "Open it. Write. Close it.",
         description:
-            "blankr. is a minimal, zero-distraction notes app for macOS and Windows, built around one idea: open it, write, close it. Tabs come back exactly as you left them, and every tab is saved for you, with no save dialog. Version 2 is a complete rewrite in Rust that uses each system's own controls, has a refined Liquid Glass look, and adds a panel in your menu bar or system tray: the same tools as buddi, built in.",
+            "blankr. is a minimal, zero-distraction notes app for macOS and Windows, built around one idea: open it, write, close it. Tabs come back exactly as you left them, and every tab is saved for you, with no save dialog. Version 2 is a rewrite in Rust that adds Windows and a panel in your menu bar or system tray: the same tools as buddi, built in.",
         icon: "/products/blankr/icon.png",
         features: [
-            "Rewritten in Rust for macOS and Windows: each system's own controls, no bundled browser, a 2.5 MB macOS download",
-            "Refined Liquid Glass look: Apple's Liquid Glass on macOS 26, a frosted blur on macOS 13 to 15, Windows' frosted material on Windows 11 (22H2 or later). Choose System, Light or Dark and set how much shows through",
-            "A menu bar / system tray panel with Quick Notes, Clipboard History, a System Monitor, a Recorder and Keep Awake / Cleaning Mode: this is buddi, built in",
-            "Record your screen (all of it, or an area) to an MP4, or your voice to an M4A, straight to your Desktop",
-            "Browser-style tabs, restored exactly as you left them on next launch",
-            "Auto-saves when you close a tab or quit: back to its file, or to your Desktop as <title>.txt (.rtf if it has formatting). Never overwrites a file",
-            "Rendered Markdown, with a flip to the source; a code viewer for 80+ languages with syntax highlighting, line numbers, and find and replace",
-            "Quiet formatting: bold, italic, underline, size, alignment, checklists and numbered lists; zoom, plus a separate reading zoom for Markdown and code",
-            "Private: no account, no telemetry, no network connections of its own",
+            "Browser-style tabs, restored exactly as you left them",
+            "Auto-saves every tab on close or quit - no save dialog, never overwrites a file",
+            "Rendered Markdown and a code viewer for 80+ languages",
+            "Minimal formatting with checklists and numbered lists",
+            "Menu bar / system tray panel with notes, clipboard history, system monitor and recorder",
+            "Rewritten in Rust for macOS and Windows - fully offline, no account, no telemetry",
         ],
-        builtWith: ["Rust", "AppKit (macOS)", "Win32 and Direct2D (Windows)", "SQLite", "ScreenCaptureKit", "Media Foundation"],
         platforms: ["mac", "windows"],
         downloads: [
             {
@@ -119,13 +98,6 @@ export const products: Product[] = [
                 external: true,
             },
         ],
-        downloadNote:
-            "Free. macOS 13 or later (Apple silicon and Intel), or Windows 10 or 11 (x64). Not signed with a paid developer certificate, so your system warns once on first launch: on macOS choose Open Anyway in System Settings > Privacy & Security; on Windows click More info > Run anyway. A portable Windows zip is on the GitHub releases page. The buttons always fetch the latest release.",
-        related: {
-            text: "Only want the panel? That's buddi, on its own.",
-            label: "See buddi",
-            href: "#buddi",
-        },
         developer: "Sabiq Sabry - novusian",
     },
     {
