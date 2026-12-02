@@ -183,6 +183,12 @@ export function ProductCard({ product }: ProductCardProps) {
                         )}
                     </div>
 
+                    {product.downloadNote && (
+                        <p className="text-xs text-neutral-400 dark:text-neutral-500 leading-relaxed">
+                            {product.downloadNote}
+                        </p>
+                    )}
+
                     {/* Developer + Privacy Policy */}
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-50 dark:border-neutral-800/50">
                         <p className="text-xs text-neutral-400 dark:text-neutral-600">
@@ -218,6 +224,96 @@ export function ProductCard({ product }: ProductCardProps) {
                     ))}
                 </ul>
             </div>
+
+            {product.builtWith && (
+                <div className="px-8 md:px-10 pb-6">
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-600 mb-3">
+                        Built With
+                    </h3>
+                    <ul className="flex flex-wrap gap-2">
+                        {product.builtWith.map((tech) => (
+                            <li
+                                key={tech}
+                                className="px-3 py-1 rounded-full border border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400"
+                            >
+                                {tech}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+
+            {product.media && (
+                <>
+                    <div className="border-t border-neutral-100 dark:border-neutral-800" />
+                    <div className="px-8 md:px-10 py-6 space-y-6">
+                        {product.media.video && (
+                            <figure className="space-y-2">
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    playsInline
+                                    width={1920}
+                                    height={1080}
+                                    poster={product.media.video.poster}
+                                    aria-label={product.media.video.label}
+                                    className="w-full h-auto rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950"
+                                >
+                                    <source src={product.media.video.src} type="video/mp4" />
+                                </video>
+                                {product.media.video.credit && (
+                                    <figcaption className="text-xs text-neutral-400 dark:text-neutral-500">
+                                        {product.media.video.creditUrl ? (
+                                            <a
+                                                href={product.media.video.creditUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+                                            >
+                                                {product.media.video.credit}
+                                            </a>
+                                        ) : (
+                                            product.media.video.credit
+                                        )}
+                                    </figcaption>
+                                )}
+                            </figure>
+                        )}
+                        {product.media.gallery && (
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                {product.media.gallery.map((shot) => (
+                                    <div
+                                        key={shot.light}
+                                        className={`overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 ${
+                                            shot.wide ? "col-span-2 md:col-span-4" : ""
+                                        }`}
+                                    >
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={shot.light} alt={shot.alt} loading="lazy" className="w-full h-auto dark:hidden" />
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={shot.dark} alt={shot.alt} loading="lazy" className="w-full h-auto hidden dark:block" />
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </>
+            )}
+
+            {product.related && (
+                <>
+                    <div className="border-t border-neutral-100 dark:border-neutral-800" />
+                    <div className="px-8 md:px-10 py-5 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm text-neutral-600 dark:text-neutral-400">{product.related.text}</p>
+                        <a
+                            href={product.related.href}
+                            className="text-sm font-medium text-neutral-900 dark:text-neutral-50 hover:opacity-70 transition-opacity"
+                        >
+                            {product.related.label} &rarr;
+                        </a>
+                    </div>
+                </>
+            )}
         </motion.div>
         </div>
     )

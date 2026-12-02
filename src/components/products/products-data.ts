@@ -12,6 +12,19 @@ export interface DownloadLink {
     comingSoon?: boolean;
 }
 
+export interface ProductMedia {
+    video?: {
+        src: string;
+        poster: string;
+        label: string;
+        /** Attribution line shown beside the video */
+        credit?: string;
+        creditUrl?: string;
+    };
+    /** Each shot has a light and a dark image; the one matching the site theme is shown */
+    gallery?: { light: string; dark: string; alt: string; wide?: boolean }[];
+}
+
 export interface Product {
     id: string;
     name: string;
@@ -24,43 +37,195 @@ export interface Product {
     developer: string;
     badge?: string; // e.g. "New", "Beta", "Coming Soon"
     comingSoon?: string; // text for upcoming platforms
+    /** Technology chips shown under Key Features */
+    builtWith?: string[];
+    /** Small print under the download buttons */
+    downloadNote?: string;
+    /** Video and screenshots shown under the features */
+    media?: ProductMedia;
+    /** A pointer to a sibling product */
+    related?: { text: string; label: string; href: string };
     privacyPolicy?: string; // detailed privacy policy text
 }
 
 export const products: Product[] = [
     {
         id: "blankr",
-        name: "Blankr.",
-        tagline: "Write. Close. Done.",
+        name: "blankr.",
+        tagline: "Open it. Write. Close it.",
         description:
-            "Blankr. is a minimal, zero-distraction notes app for macOS built around a single idea - open it and start writing immediately.\n\nNo dashboards. No accounts. No sync. No save button. No onboarding. No noise. Just a blank page and your words.\n\nWork in browser-style tabs, each with its own text and formatting. When you close a tab, quit, or shut down, every tab is saved for you - back to the file it came from, or to your Desktop as a plain .txt named after the tab (.rtf when it has formatting). Existing files are never overwritten, and your open tabs are back exactly where you left them on the next launch. No hidden folders. No proprietary formats. No lock-in.\n\nVersion 1.4 also makes Blankr. a quiet viewer: Markdown files open fully rendered - tables, task lists, highlighted code blocks, images - and code in 80+ languages opens with syntax highlighting and line numbers, read-only until you choose to edit. Pinch or ⌘+/⌘- to zoom the reading size on its own, without resizing the rest of the app.\n\nA slim side panel holds only the essentials - bold, italic, underline, size, alignment, checklists and numbered lists. Zoom adapts to each display, and everything stays fully offline.\n\nBlankr. does not try to organize your life. It does not try to be smart. It just gets out of your way completely.",
+            "blankr. is a minimal, zero-distraction notes app for macOS and Windows, built around one idea: open it, write, close it. Tabs come back exactly as you left them, and every tab is saved for you, with no save dialog. Version 2 is a complete rewrite in Rust that uses each system's own controls, has a refined Liquid Glass look, and adds a panel in your menu bar or system tray: the same tools as buddi, built in.",
         icon: "/products/blankr/icon.png",
         features: [
+            "Rewritten in Rust for macOS and Windows: each system's own controls, no bundled browser, a 2.5 MB macOS download",
+            "Refined Liquid Glass look: Apple's Liquid Glass on macOS 26, a frosted blur on macOS 13 to 15, Windows' frosted material on Windows 11 (22H2 or later). Choose System, Light or Dark and set how much shows through",
+            "A menu bar / system tray panel with Quick Notes, Clipboard History, a System Monitor, a Recorder and Keep Awake / Cleaning Mode: this is buddi, built in",
+            "Record your screen (all of it, or an area) to an MP4, or your voice to an M4A, straight to your Desktop",
             "Browser-style tabs, restored exactly as you left them on next launch",
-            "Auto-saves every tab on close, quit, or shutdown - no save button ever",
-            "Plain .txt (or .rtf with formatting) on your Desktop, named after the tab - never overwrites a file",
-            "Rendered Markdown viewer with tables, task lists, and highlighted code blocks",
-            "Code viewer for 80+ languages with syntax highlighting, line numbers, and find",
-            "Minimal formatting panel with checklists and numbered lists",
-            "Display-aware zoom, plus a separate reading zoom for Markdown and code",
-            "Fully offline, fully private, zero telemetry - native Swift and SwiftUI, macOS 13+",
+            "Auto-saves when you close a tab or quit: back to its file, or to your Desktop as <title>.txt (.rtf if it has formatting). Never overwrites a file",
+            "Rendered Markdown, with a flip to the source; a code viewer for 80+ languages with syntax highlighting, line numbers, and find and replace",
+            "Quiet formatting: bold, italic, underline, size, alignment, checklists and numbered lists; zoom, plus a separate reading zoom for Markdown and code",
+            "Private: no account, no telemetry, no network connections of its own",
         ],
-        platforms: ["mac"],
+        builtWith: ["Rust", "AppKit (macOS)", "Win32 and Direct2D (Windows)", "SQLite", "ScreenCaptureKit", "Media Foundation"],
+        platforms: ["mac", "windows"],
         downloads: [
             {
                 platform: "mac",
-                url: "https://github.com/sabiqsabry/blankr/releases/latest/download/Blankr-macOS.dmg",
+                url: "https://github.com/sabiqsabry/blankr/releases/latest/download/blankr-macOS-universal.dmg",
                 label: "Download for Mac",
+            },
+            {
+                platform: "windows",
+                url: "https://github.com/sabiqsabry/blankr/releases/latest/download/blankr-Windows-x64-Setup.exe",
+                label: "Download for Windows",
             },
             {
                 platform: "mac",
                 url: "https://github.com/sabiqsabry/blankr",
-                label: "View Source",
+                label: "View on GitHub",
                 external: true,
             },
         ],
+        downloadNote:
+            "Free. macOS 13 or later (Apple silicon and Intel), or Windows 10 or 11 (x64). Not signed with a paid developer certificate, so your system warns once on first launch: on macOS choose Open Anyway in System Settings > Privacy & Security; on Windows click More info > Run anyway. A portable Windows zip is on the GitHub releases page. The buttons always fetch the latest release.",
+        media: {
+            video: {
+                src: "/products/blankr/blankr-portfolio-promo.mp4",
+                poster: "/products/blankr/blankr-portfolio-promo-poster.jpg",
+                label: "blankr. promo video",
+            },
+            gallery: [
+                {
+                    light: "/products/blankr/blankr-editor-and-panel-light.jpg",
+                    dark: "/products/blankr/blankr-editor-and-panel-dark.jpg",
+                    alt: "The blankr. editor with its menu bar panel open beside it, on a macOS desktop",
+                    wide: true,
+                },
+                {
+                    light: "/products/blankr/blankr-panel-quick-notes-light.jpg",
+                    dark: "/products/blankr/blankr-panel-quick-notes-dark.jpg",
+                    alt: "Quick Notes in the blankr. panel: a note with a checklist, saved as you type",
+                },
+                {
+                    light: "/products/blankr/blankr-panel-clipboard-history-light.jpg",
+                    dark: "/products/blankr/blankr-panel-clipboard-history-dark.jpg",
+                    alt: "Clipboard History in the blankr. panel: a searchable list of copied text, files and images",
+                },
+                {
+                    light: "/products/blankr/blankr-panel-system-monitor-light.jpg",
+                    dark: "/products/blankr/blankr-panel-system-monitor-dark.jpg",
+                    alt: "System Monitor in the blankr. panel: processor, memory and disk gauges with a live chart",
+                },
+                {
+                    light: "/products/blankr/blankr-panel-recorder-light.jpg",
+                    dark: "/products/blankr/blankr-panel-recorder-dark.jpg",
+                    alt: "Recorder tab in the blankr. panel set to Screen Recording, with a Record button",
+                },
+                {
+                    light: "/products/blankr/blankr-windows-panel-system-monitor-light.jpg",
+                    dark: "/products/blankr/blankr-windows-panel-system-monitor-dark.jpg",
+                    alt: "System Monitor in the blankr. panel on Windows 11",
+                    wide: true,
+                },
+            ],
+        },
+        related: {
+            text: "Only want the panel? That's buddi, on its own.",
+            label: "See buddi",
+            href: "#buddi",
+        },
         developer: "Sabiq Sabry - novusian",
-        comingSoon: "Windows version coming soon.",
+    },
+    {
+        id: "buddi",
+        name: "buddi",
+        tagline: "A small companion in your menu bar.",
+        description:
+            "buddi keeps the few tools you actually reach for in one small place: click its icon and a panel opens, and stays open while you work in other windows. It works on its own, with no account and no editor to install, and the download is under 2 MB. It is the panel from blankr. as an app of its own, and it is still growing.",
+        icon: "/products/buddi/icon.png",
+        features: [
+            "Quick Notes that save as you type",
+            "Clipboard History: searchable history of text, images and files, with pins, limits and excluded apps. Off until you turn it on",
+            "System Monitor: processor, memory, network, storage, graphics, battery, temperature and system details, with gauges and live charts. It reads the computer only while you are looking",
+            "Recorder: screen (all of it or an area, up to 1440p, an MP4 on your Desktop) or audio (your microphone, an M4A on your Desktop), with pause, resume and stop",
+            "Keep Awake stops the screen turning off and the computer sleeping; Cleaning Mode switches the keyboard off for up to five minutes while you wipe it",
+            "Liquid Glass look with System, Light or Dark and a Glass slider, on macOS and Windows 11",
+            "Light on resources: it uses no processor time while idle and reads the computer only while you look",
+            "Private: everything stays on your computer; no account, no network connections",
+            "Free downloads of 1.1 to 1.6 MB",
+        ],
+        builtWith: ["Rust", "AppKit (macOS)", "Win32 and Direct2D (Windows)", "SQLite", "ScreenCaptureKit", "Media Foundation"],
+        platforms: ["mac", "windows"],
+        downloads: [
+            {
+                platform: "mac",
+                url: "https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-macOS-universal.dmg",
+                label: "Download for Mac",
+            },
+            {
+                platform: "windows",
+                url: "https://github.com/sabiqsabry/buddi/releases/latest/download/buddi-Windows-x64-Setup.exe",
+                label: "Download for Windows",
+            },
+            {
+                platform: "mac",
+                url: "https://github.com/sabiqsabry/buddi",
+                label: "View on GitHub",
+                external: true,
+            },
+        ],
+        downloadNote:
+            "Free. macOS 13 or later (Apple silicon and Intel), or Windows 10 or 11 (x64). Not signed with a paid developer certificate, so your system warns once on first launch: on macOS choose Open Anyway in System Settings > Privacy & Security; on Windows click More info > Run anyway. A portable Windows zip is on the GitHub releases page. The buttons always fetch the latest release.",
+        media: {
+            video: {
+                src: "/products/buddi/buddi-portfolio-promo.mp4",
+                poster: "/products/buddi/buddi-portfolio-promo-poster.jpg",
+                label: "buddi promo video",
+                credit: "Music: \"Happy Beats / Business Moves Vol. 12\" by Sascha Ende, ende.app (CC BY 4.0).",
+                creditUrl: "https://ende.app",
+            },
+            gallery: [
+                {
+                    light: "/products/buddi/buddi-desktop-panel-light.jpg",
+                    dark: "/products/buddi/buddi-desktop-panel-dark.jpg",
+                    alt: "The buddi panel open at the top right of a macOS desktop",
+                    wide: true,
+                },
+                {
+                    light: "/products/buddi/buddi-panel-quick-notes-light.jpg",
+                    dark: "/products/buddi/buddi-panel-quick-notes-dark.jpg",
+                    alt: "Quick Notes in the buddi panel: a note with a checklist, saved as you type",
+                },
+                {
+                    light: "/products/buddi/buddi-panel-clipboard-history-light.jpg",
+                    dark: "/products/buddi/buddi-panel-clipboard-history-dark.jpg",
+                    alt: "Clipboard History in the buddi panel: a searchable list of copied text, files and images",
+                },
+                {
+                    light: "/products/buddi/buddi-panel-system-monitor-light.jpg",
+                    dark: "/products/buddi/buddi-panel-system-monitor-dark.jpg",
+                    alt: "System Monitor in the buddi panel: processor, memory and disk gauges with a live chart",
+                },
+                {
+                    light: "/products/buddi/buddi-panel-recorder-light.jpg",
+                    dark: "/products/buddi/buddi-panel-recorder-dark.jpg",
+                    alt: "Recorder tab in the buddi panel set to Screen Recording, with a Record button",
+                },
+                {
+                    light: "/products/buddi/buddi-windows-panel-system-monitor-light.jpg",
+                    dark: "/products/buddi/buddi-windows-panel-system-monitor-dark.jpg",
+                    alt: "System Monitor in the buddi panel on Windows 11",
+                    wide: true,
+                },
+            ],
+        },
+        related: {
+            text: "If you also want a text editor, the same panel comes built into blankr. If you use blankr., you already have this panel inside it and don't need buddi.",
+            label: "See blankr.",
+            href: "#blankr",
+        },
+        developer: "Sabiq Sabry - novusian",
     },
     {
         id: "drive-or-ride",
