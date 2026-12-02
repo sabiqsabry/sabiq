@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone, Workflow, Wrench } from "lucide-react"
+import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone } from "lucide-react"
 import { Product, Platform } from "./products-data"
 
 type IconProps = { className?: string }
