@@ -134,7 +134,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     {/* Download buttons */}
                     <div className="flex flex-wrap gap-3 pt-1">
                         {product.downloads.map((dl, idx) => {
-                            const Icon = dl.url.includes("github.com") ? Github : platformConfig[dl.platform].Icon
+                            const Icon = (dl.external && dl.url.includes("github.com")) ? Github : platformConfig[dl.platform].Icon
                             const key = `${dl.platform}-${idx}`
 
                             if (dl.comingSoon) {
