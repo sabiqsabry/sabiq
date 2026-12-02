@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { Download, ExternalLink, Check, Link2, Globe, Monitor, ShieldCheck, Smartphone, Workflow, Wrench } from "lucide-react"
+import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone, Workflow, Wrench } from "lucide-react"
 import { Product, Platform } from "./products-data"
 
 type IconProps = { className?: string }
@@ -21,14 +21,18 @@ const WindowsIcon = ({ className }: IconProps) => (
     </svg>
 )
 
-const platformConfig: Record<Platform, { label: string; Icon: React.ComponentType<IconProps> }> = {
-    mac: { label: "macOS", Icon: AppleIcon },
-    windows: { label: "Windows", Icon: WindowsIcon },
-    ios: { label: "iOS", Icon: AppleIcon },
-    android: { label: "Android", Icon: Smartphone },
-    web: { label: "Web", Icon: Globe },
-    devtool: { label: "Developer Tool", Icon: Wrench },
-    diagramming: { label: "Diagramming", Icon: Workflow },
+const platformConfig: Record<Platform, { label: string; color: string; Icon: React.ComponentType<IconProps> }> = {
+    mac: {
+        label: "macOS",
+        color: "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900",
+        Icon: AppleIcon,
+    },
+    windows: { label: "Windows", color: "bg-blue-600 text-white", Icon: WindowsIcon },
+    ios: { label: "iOS", color: "bg-sky-500 text-white", Icon: AppleIcon },
+    android: { label: "Android", color: "bg-green-600 text-white", Icon: Smartphone },
+    web: { label: "Web", color: "bg-violet-600 text-white", Icon: Globe },
+    devtool: { label: "Developer Tool", color: "bg-amber-500 text-white", Icon: Monitor },
+    diagramming: { label: "Diagramming", color: "bg-teal-600 text-white", Icon: Monitor },
 }
 
 interface ProductCardProps {
@@ -100,16 +104,13 @@ export function ProductCard({ product }: ProductCardProps) {
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {product.platforms.map((p) => {
-                                    const { label, Icon } = platformConfig[p]
+                                    const cfg = platformConfig[p]
                                     return (
                                         <span
                                             key={p}
-                                            title={label}
-                                            aria-label={label}
-                                            role="img"
-                                            className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                                            className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${cfg.color}`}
                                         >
-                                            <Icon className="h-3.5 w-3.5" />
+                                            {cfg.label}
                                         </span>
                                     )
                                 })}
@@ -133,8 +134,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     {/* Download buttons */}
                     <div className="flex flex-wrap gap-3 pt-1">
                         {product.downloads.map((dl, idx) => {
-                            const isMobile = dl.platform === "ios" || dl.platform === "android"
-                            const Icon = isMobile ? Smartphone : Monitor
+                            const Icon = dl.url.includes("github.com") ? Github : platformConfig[dl.platform].Icon
                             const key = `${dl.platform}-${idx}`
 
                             if (dl.comingSoon) {
@@ -156,8 +156,8 @@ export function ProductCard({ product }: ProductCardProps) {
                                         href={dl.url}
                                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
                                     >
+                                        <Icon className="h-3.5 w-3.5" />
                                         {dl.label}
-                                        <ExternalLink className="h-3.5 w-3.5 opacity-70" />
                                     </Link>
                                 )
                             }
@@ -170,8 +170,8 @@ export function ProductCard({ product }: ProductCardProps) {
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
                                 >
+                                    <Icon className="h-3.5 w-3.5" />
                                     {dl.label}
-                                    <ExternalLink className="h-3.5 w-3.5 opacity-70" />
                                 </Link>
                             ) : (
                                 <a
@@ -180,7 +180,7 @@ export function ProductCard({ product }: ProductCardProps) {
                                     download
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
                                 >
-                                    <Download className="h-3.5 w-3.5" />
+                                    <Icon className="h-3.5 w-3.5" />
                                     {dl.label}
                                 </a>
                             )
