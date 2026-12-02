@@ -4,38 +4,31 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { Download, ExternalLink, Check, Link2, Monitor, ShieldCheck, Smartphone } from "lucide-react"
+import { Download, ExternalLink, Check, Link2, Globe, Monitor, ShieldCheck, Smartphone, Workflow, Wrench } from "lucide-react"
 import { Product, Platform } from "./products-data"
 
-const platformConfig: Record<Platform, { label: string; color: string }> = {
-    mac: {
-        label: "macOS",
-        color: "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900",
-    },
-    windows: {
-        label: "Windows",
-        color: "bg-blue-600 text-white",
-    },
-    ios: {
-        label: "iOS",
-        color: "bg-sky-500 text-white",
-    },
-    android: {
-        label: "Android",
-        color: "bg-green-600 text-white",
-    },
-    web: {
-        label: "Web",
-        color: "bg-violet-600 text-white",
-    },
-    devtool: {
-        label: "Developer Tool",
-        color: "bg-amber-500 text-white",
-    },
-    diagramming: {
-        label: "Diagramming",
-        color: "bg-teal-600 text-white",
-    },
+type IconProps = { className?: string }
+
+const AppleIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+    </svg>
+)
+
+const WindowsIcon = ({ className }: IconProps) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+        <path d="M0 0h11.377v11.372H0zm12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zm12.623 0H24V24H12.623" />
+    </svg>
+)
+
+const platformConfig: Record<Platform, { label: string; Icon: React.ComponentType<IconProps> }> = {
+    mac: { label: "macOS", Icon: AppleIcon },
+    windows: { label: "Windows", Icon: WindowsIcon },
+    ios: { label: "iOS", Icon: AppleIcon },
+    android: { label: "Android", Icon: Smartphone },
+    web: { label: "Web", Icon: Globe },
+    devtool: { label: "Developer Tool", Icon: Wrench },
+    diagramming: { label: "Diagramming", Icon: Workflow },
 }
 
 interface ProductCardProps {
@@ -107,13 +100,16 @@ export function ProductCard({ product }: ProductCardProps) {
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {product.platforms.map((p) => {
-                                    const cfg = platformConfig[p]
+                                    const { label, Icon } = platformConfig[p]
                                     return (
                                         <span
                                             key={p}
-                                            className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${cfg.color}`}
+                                            title={label}
+                                            aria-label={label}
+                                            role="img"
+                                            className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
                                         >
-                                            {cfg.label}
+                                            <Icon className="h-3.5 w-3.5" />
                                         </span>
                                     )
                                 })}
@@ -137,7 +133,6 @@ export function ProductCard({ product }: ProductCardProps) {
                     {/* Download buttons */}
                     <div className="flex flex-wrap gap-3 pt-1">
                         {product.downloads.map((dl, idx) => {
-                            const cfg = platformConfig[dl.platform]
                             const isMobile = dl.platform === "ios" || dl.platform === "android"
                             const Icon = isMobile ? Smartphone : Monitor
                             const key = `${dl.platform}-${idx}`

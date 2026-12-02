@@ -126,7 +126,7 @@ export const products: Product[] = [
             {
                 platform: "web",
                 url: "https://github.com/sabiqsabry/drive-or-ride",
-                label: "View Source",
+                label: "View on GitHub",
                 external: true,
             },
         ],
@@ -158,7 +158,7 @@ export const products: Product[] = [
             {
                 platform: "web",
                 url: "https://github.com/sabiqsabry/Mermaid-On-Steroids",
-                label: "View Source",
+                label: "View on GitHub",
                 external: true,
             },
         ],
