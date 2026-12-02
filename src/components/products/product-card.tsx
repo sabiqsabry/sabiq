@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
@@ -42,6 +43,18 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+    const [copied, setCopied] = useState(false)
+
+    const copyLink = (e: React.MouseEvent) => {
+        e.preventDefault()
+        const url = `${window.location.origin}/products#${product.id}`
+        navigator.clipboard?.writeText(url).then(() => {
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+        })
+        window.history.replaceState(null, "", `#${product.id}`)
+    }
+
     return (
         // The anchor sits on a plain wrapper, not on the animated element: a
         // browser scrolling to #id measures the rendered box, so the fade-in's
@@ -83,11 +96,13 @@ export function ProductCard({ product }: ProductCardProps) {
                                 </h2>
                                 <a
                                     href={`#${product.id}`}
-                                    aria-label={`Link to ${product.name}`}
-                                    title={`Link to ${product.name}`}
-                                    className="text-neutral-300 dark:text-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-50 opacity-100 md:opacity-0 md:group-hover/anchor:opacity-100 focus-visible:opacity-100 transition-all"
+                                    onClick={copyLink}
+                                    aria-label={`Copy link to ${product.name}`}
+                                    title="Copy link"
+                                    className="flex items-center gap-1 text-xs text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
                                 >
-                                    <Link2 className="h-4 w-4" />
+                                    {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+                                    {copied && <span>Link copied</span>}
                                 </a>
                             </div>
                             <div className="flex flex-wrap gap-2">
@@ -241,63 +256,6 @@ export function ProductCard({ product }: ProductCardProps) {
                         ))}
                     </ul>
                 </div>
-            )}
-
-            {product.media && (
-                <>
-                    <div className="border-t border-neutral-100 dark:border-neutral-800" />
-                    <div className="px-8 md:px-10 py-6 space-y-6">
-                        {product.media.video && (
-                            <figure className="space-y-2">
-                                <video
-                                    controls
-                                    preload="metadata"
-                                    playsInline
-                                    width={1920}
-                                    height={1080}
-                                    poster={product.media.video.poster}
-                                    aria-label={product.media.video.label}
-                                    className="w-full h-auto rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950"
-                                >
-                                    <source src={product.media.video.src} type="video/mp4" />
-                                </video>
-                                {product.media.video.credit && (
-                                    <figcaption className="text-xs text-neutral-400 dark:text-neutral-500">
-                                        {product.media.video.creditUrl ? (
-                                            <a
-                                                href={product.media.video.creditUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
-                                            >
-                                                {product.media.video.credit}
-                                            </a>
-                                        ) : (
-                                            product.media.video.credit
-                                        )}
-                                    </figcaption>
-                                )}
-                            </figure>
-                        )}
-                        {product.media.gallery && (
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                {product.media.gallery.map((shot) => (
-                                    <div
-                                        key={shot.light}
-                                        className={`overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 ${
-                                            shot.wide ? "col-span-2 md:col-span-4" : ""
-                                        }`}
-                                    >
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={shot.light} alt={shot.alt} loading="lazy" className="w-full h-auto dark:hidden" />
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={shot.dark} alt={shot.alt} loading="lazy" className="w-full h-auto hidden dark:block" />
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </>
             )}
 
             {product.related && (
