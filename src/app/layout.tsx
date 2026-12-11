@@ -25,8 +25,8 @@ import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sabiq.dev"),
-  title: "Sabiq Sabry | FDE",
-  description: "FDE building intelligent systems.",
+  title: "Sabiq Sabry | Forward Deployed Engineer",
+  description: "Forward Deployed Engineer building intelligent systems.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Sabiq Sabry | FDE",
-    description: "FDE building intelligent systems.",
+    title: "Sabiq Sabry | Forward Deployed Engineer",
+    description: "Forward Deployed Engineer building intelligent systems.",
     url: "https://sabiq.dev",
     siteName: "Sabiq Sabry | Portfolio",
     images: [
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sabiq Sabry | FDE",
-    description: "FDE building intelligent systems.",
+    title: "Sabiq Sabry | Forward Deployed Engineer",
+    description: "Forward Deployed Engineer building intelligent systems.",
     images: ["/icon.png"],
   },
 };

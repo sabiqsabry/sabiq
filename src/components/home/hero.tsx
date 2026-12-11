@@ -44,7 +44,7 @@ export function Hero() {
                         transition={{ delay: 0.2 }}
                         className="text-4xl md:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white"
                     >
-                        FDE
+                        Forward Deployed Engineer
                     </motion.h1>
                     <motion.p
                         initial={{ y: 20, opacity: 0 }}
