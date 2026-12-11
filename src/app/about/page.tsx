@@ -31,12 +31,12 @@ export default function AboutPage() {
             <section className="space-y-8 mb-20">
                 <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-neutral-50">Sabiq Sabry</h1>
                 <p className="text-xl font-medium text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                    An AI Engineer and full-stack developer who enjoys building intelligent systems that solve real-world problems.
+                    An FDE and full-stack developer who enjoys building intelligent systems that solve real-world problems.
                 </p>
 
                 <div className="space-y-6 text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     <p>
-                        Hi! I'm Sabiq Sabry, an AI Engineer based between Malaysia and Sri Lanka. Welcome to my corner of the Internet, where I showcase my work, projects, and the many things I'm exploring in AI and software development.
+                        Hi! I'm Sabiq Sabry, an FDE based between Malaysia and Sri Lanka. Welcome to my corner of the Internet, where I showcase my work, projects, and the many things I'm exploring in AI and software development.
                     </p>
                     <p>
                         I love working in the realm between machine learning and practical applications. Some things that excite me most are deep learning, computer vision, NLP, and building systems that transform data into actionable intelligence.
