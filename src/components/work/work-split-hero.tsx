@@ -71,8 +71,8 @@ export function WorkSplitHero({
                     className={cardClass}
                 >
                     <div className="space-y-3">
-                        <p className="text-xs font-medium uppercase tracking-widest text-neutral-500">
-                            Client · Novusian
+                        <p className="text-xs font-medium normal-case tracking-widest text-neutral-500">
+                            Client · novusian
                         </p>
                         <h2 className="text-2xl md:text-[1.75rem] font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
                             Client work

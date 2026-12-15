@@ -29,7 +29,7 @@ export function NovusianBrand({ compact = false, embedded = false }: NovusianBra
         >
             <Image
                 src="/projects/novusian-logo.png"
-                alt="Novusian Brand Logo"
+                alt="novusian Brand Logo"
                 fill
                 sizes={embedded ? "192px" : "(max-width: 768px) 100vw, 384px"}
                 className="object-cover"
@@ -63,9 +63,9 @@ export function NovusianBrand({ compact = false, embedded = false }: NovusianBra
                     viewport={{ once: true }}
                     className="space-y-5 min-w-0 lg:pb-0.5"
                 >
-                    <h3 className={titleClass}>Novusian</h3>
+                    <h3 className={titleClass}>novusian</h3>
                     <p className={bodyClass}>
-                        While I operate independently, my commercial work is executed under the banner of Novusian. It represents the meticulous engineering, premium aesthetics, and professional standards applied to every client project.
+                        While I operate independently, my commercial work is executed under the banner of novusian. It represents the meticulous engineering, premium aesthetics, and professional standards applied to every client project.
                     </p>
                 </motion.div>
                 {logoBlock}
@@ -81,10 +81,10 @@ export function NovusianBrand({ compact = false, embedded = false }: NovusianBra
             >
                 <div className="space-y-3">
                     {label}
-                    <h3 className={titleClass}>Novusian</h3>
+                    <h3 className={titleClass}>novusian</h3>
                 </div>
                 <p className={bodyClass}>
-                    While I operate independently, my commercial work is executed under the banner of Novusian. It represents the meticulous engineering, premium aesthetics, and professional standards applied to every client project.
+                    While I operate independently, my commercial work is executed under the banner of novusian. It represents the meticulous engineering, premium aesthetics, and professional standards applied to every client project.
                 </p>
             </motion.div>
             {logoBlock}

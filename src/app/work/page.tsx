@@ -104,8 +104,8 @@ export default function WorkPage() {
             >
                 <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800">
                     <header className="space-y-4 w-full pb-12 md:pb-16">
-                        <p className="text-xs font-medium uppercase tracking-widest text-neutral-500">
-                            Client · Novusian
+                        <p className="text-xs font-medium normal-case tracking-widest text-neutral-500">
+                            Client · novusian
                         </p>
                         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
                             Client work
@@ -114,7 +114,7 @@ export default function WorkPage() {
                             Deep dives into commercial projects - premium UI and full-stack delivery.
                         </p>
                         <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-2xl border-l-2 border-neutral-300 dark:border-neutral-700 pl-4">
-                            I&apos;ve delivered much more client work than what&apos;s shown here. These case studies are projects where the client has agreed to let me showcase them on my portfolio.
+                            I&apos;ve delivered much more client work than what&apos;s shown here. These case studies are projects where clients have agreed to let me showcase them on my portfolio.
                         </p>
                     </header>
 
