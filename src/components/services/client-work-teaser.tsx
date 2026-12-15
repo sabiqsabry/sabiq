@@ -52,7 +52,7 @@ export function ClientWorkTeaser() {
                         Client work
                     </span>
                     <h2 className="text-2xl md:text-3xl font-bold">
-                        <Counter to={total} />+ brands across {regions.length} countries
+                        <Counter to={total} /> brands across {regions.length} countries
                     </h2>
                     <p className="text-neutral-400 leading-relaxed">
                         From Sri Lanka to the UAE and the UK, these are the brands I have had the pleasure of working with. A selection of the projects I can share is on my Work page.
