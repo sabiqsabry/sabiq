@@ -6,12 +6,10 @@ import { animate, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, Briefcase } from "lucide-react";
 
 const regions = [
-    { label: "Sri Lanka", count: 94 },
-    { label: "UAE", count: 3 },
-    { label: "United Kingdom", count: 2 },
+    { label: "Sri Lanka", count: 94, flag: "/flags/lk.svg" },
+    { label: "UAE", count: 3, flag: "/flags/ae.svg" },
+    { label: "United Kingdom", count: 2, flag: "/flags/gb.svg" },
 ];
-
-const total = regions.reduce((sum, r) => sum + r.count, 0);
 
 function Counter({ to, className }: { to: number; className?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
@@ -51,9 +49,6 @@ export function ClientWorkTeaser() {
                         <Briefcase size={14} />
                         Client work
                     </span>
-                    <h2 className="text-2xl md:text-3xl font-bold">
-                        <Counter to={total} /> brands across {regions.length} countries
-                    </h2>
                     <p className="text-neutral-400 leading-relaxed">
                         From Sri Lanka to the UAE and the UK, these are the brands I have had the pleasure of working with. A selection of the projects I can share is on my Work page.
                     </p>
@@ -69,6 +64,8 @@ export function ClientWorkTeaser() {
                 <div className="grid grid-cols-3 gap-6 md:gap-10 lg:min-w-[420px]">
                     {regions.map((r) => (
                         <div key={r.label} className="space-y-2 border-l border-neutral-800 pl-5">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={r.flag} alt="" width={28} height={18} className="h-[18px] w-7 rounded-[3px] object-cover ring-1 ring-white/15" />
                             <Counter to={r.count} className="block text-4xl md:text-5xl font-bold tabular-nums" />
                             <span className="block text-xs font-medium uppercase tracking-widest text-neutral-400">
                                 {r.label}
