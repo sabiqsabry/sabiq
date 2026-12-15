@@ -70,7 +70,7 @@ export function LighthouseCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            Successfully launched a highly performant, visually striking platform that professionally catalogs 6 major historical case studies and dynamically presents client testimonials. The site establishes a commanding digital authority for the brand with cross-device compatibility and fluid scroll animations.
+                            A fast, polished site that presents 6 major historical case studies and client testimonials. It works smoothly on every device, with scroll animations that keep the story moving.
                         </p>
                         <blockquote className="my-8 text-xl md:text-2xl font-medium leading-relaxed text-neutral-900 dark:text-white border-l-4 border-neutral-300 dark:border-neutral-700 pl-6">
                             "The new site is dynamic, seamless, and perfectly showcases our legacy. Sabiq nailed the scale of what we do."

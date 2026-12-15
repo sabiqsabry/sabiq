@@ -82,7 +82,7 @@ export function CrysbroCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            Built solo across roughly ten weeks (July - September 2026), through an initial two-variant layout exploration and a full client revision round, and handed over as a static Netlify export with the build and lint clean. Every asset the design hand-off never supplied - retailer logos, the correct homepage and careers heroes, standalone ISO badges, all 15 milestone photos - was recovered or rebuilt in-house rather than left blocking on the client.
+                            I built it alone in about ten weeks (July to September 2026), including two layout options to start and a full round of client revisions. It was handed over as a static site on Netlify with a clean build. The design files were missing a lot, so I made the gaps up myself: retailer logos, the right homepage and careers images, ISO badges and all 15 milestone photos.
                         </p>
                     </div>
                 </div>

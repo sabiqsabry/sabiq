@@ -81,7 +81,7 @@ export function LamissisBoothCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            Deployed as a production kiosk on Raspberry Pi at the client&apos;s location, driving a DNP RX1HS dye-sub printer via CUPS with zero staff per session. Built and iterated from initial commit to live booth deployment in ~5 weeks (Apr–May 2026). Includes a marketing landing page at lamissisbooth.com. Payment flow is built; POS terminal integration is in progress before full commercial launch.
+                            The booth is live at the client&apos;s location, running on a Raspberry Pi and printing on a DNP RX1HS printer with no staff needed. It went from first commit to a working booth in about 5 weeks (April to May 2026), and a landing page is live at lamissisbooth.com. The payment flow is built; connecting the card terminal is the last step before the full launch.
                         </p>
                     </div>
                 </div>

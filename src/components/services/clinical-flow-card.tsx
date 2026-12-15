@@ -92,7 +92,7 @@ export function ClinicalFlowCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            Eliminated paper-based patient handoffs across 4 clinical roles. Built to handle ~3,000 patients/week across the clinic with a full audit trail on all patient data changes for compliance. Deployed in under 2 months as a production-ready system.
+                            Paper handoffs between the 4 clinical roles are gone. The system handles about 3,000 patients a week, logs every change to patient data for compliance, and went live in under 2 months.
                         </p>
                     </div>
                 </div>

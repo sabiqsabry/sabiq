@@ -83,7 +83,7 @@ export function BifestaCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            Built solo in December 2026 and live at bifestasrilanka.com, with the dashboard on the same Vercel project. A short owner&apos;s guide and a screen-recorded how-to-order walkthrough (landscape and reel) were made for the client&apos;s team, so the shop can be run from day one.
+                            I built it alone in December 2026 and it&apos;s live at bifestasrilanka.com. I also wrote a short owner&apos;s guide and recorded a how-to-order walkthrough (landscape and reel), so the team can run the shop from day one.
                         </p>
                     </div>
                 </div>
