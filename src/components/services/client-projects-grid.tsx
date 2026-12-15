@@ -8,8 +8,26 @@ import { LighthouseCard } from "@/components/services/lighthouse-card";
 import { ClinicalFlowCard } from "@/components/services/clinical-flow-card";
 import { LamissisBoothCard } from "@/components/services/lamissis-booth-card";
 import { CrysbroCard } from "@/components/services/crysbro-card";
+import { BifestaCard } from "@/components/services/bifesta-card";
+import { StoneGalleryCard } from "@/components/services/stone-gallery-card";
 
 const projects = [
+    {
+        id: "bifesta",
+        title: "Bifesta Sri Lanka",
+        category: "E-commerce & Dashboard",
+        description: "A trilingual storefront for a Japanese skincare brand, with a dashboard for orders, stock and suppliers - the shop runs itself from day one.",
+        logo: "/projects/bifesta/logo-white.png",
+        image: "/projects/bifesta/logo-white.png",
+    },
+    {
+        id: "stone-gallery",
+        title: "The Stone Gallery",
+        category: "Corporate Website",
+        description: "A 118-page catalogue site for a Colombo marble and granite showroom - 76 stones, filters, search, project galleries and one-tap enquiries.",
+        logo: "/projects/stone-gallery/logo-white.png",
+        image: "/projects/stone-gallery/logo-white.png",
+    },
     {
         id: "crysbro",
         title: "Crysbro",
@@ -147,6 +165,8 @@ export function ClientProjectsGrid({ showHeader = true }: ClientProjectsGridProp
                             {selectedProject === "clinical-flow" && <ClinicalFlowCard />}
                             {selectedProject === "lamissis-booth" && <LamissisBoothCard />}
                             {selectedProject === "crysbro" && <CrysbroCard />}
+                            {selectedProject === "bifesta" && <BifestaCard />}
+                            {selectedProject === "stone-gallery" && <StoneGalleryCard />}
                         </motion.div>
                     </div>
                 )}
