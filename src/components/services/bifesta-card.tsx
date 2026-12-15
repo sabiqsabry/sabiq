@@ -83,7 +83,7 @@ export function BifestaCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            I built it alone in December 2026 and it&apos;s live at bifestasrilanka.com. I also wrote a short owner&apos;s guide and recorded a how-to-order walkthrough (landscape and reel), so the team can run the shop from day one.
+                            The shop went live in December 2026 at bifestasrilanka.com, ready to take orders from day one. The team also received a simple owner&apos;s guide and a step-by-step video walkthrough, so they can run it with confidence.
                         </p>
                     </div>
                 </div>

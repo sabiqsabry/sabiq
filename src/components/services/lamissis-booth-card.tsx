@@ -81,7 +81,7 @@ export function LamissisBoothCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            The booth is live at the client&apos;s location, running on a Raspberry Pi and printing on a DNP RX1HS printer with no staff needed. It went from first commit to a working booth in about 5 weeks (April to May 2026), and a landing page is live at lamissisbooth.com. The payment flow is built; connecting the card terminal is the last step before the full launch.
+                            The booth is live at the client&apos;s location, taking guests from photo to finished print with no staff involved. It went from first draft to a working booth in about five weeks (April to May 2026), with a landing page at lamissisbooth.com. Card payments are the final step before the full commercial launch.
                         </p>
                     </div>
                 </div>

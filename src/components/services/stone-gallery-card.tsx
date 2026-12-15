@@ -83,7 +83,7 @@ export function StoneGalleryCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            I built it alone between September and November 2026 and it&apos;s live at thestonegallery.lk. The content sits in a few simple files with a README, so the client can add stones and projects without touching the design. The warm grey palette and the Fraunces and Inter Tight fonts keep the focus on the stone photography.
+                            Delivered between September and November 2026 and live at thestonegallery.lk. The whole range is easy to browse, and new stones and projects can be added without redesigning anything. A warm, understated look keeps the focus on the stone photography.
                         </p>
                     </div>
                 </div>

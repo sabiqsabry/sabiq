@@ -82,7 +82,7 @@ export function CrysbroCard() {
                     <div className="space-y-6">
                         <h3 className="text-xl md:text-2xl font-semibold text-neutral-900 dark:text-white">Outcome</h3>
                         <p className="text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-                            I built it alone in about ten weeks (July to September 2026), including two layout options to start and a full round of client revisions. It was handed over as a static site on Netlify with a clean build. The design files were missing a lot, so I made the gaps up myself: retailer logos, the right homepage and careers images, ISO badges and all 15 milestone photos.
+                            The complete site was delivered in about ten weeks (July to September 2026), shaped by two early layout options and a full round of client feedback. Where the design files left gaps, such as retailer logos, key page images, ISO badges and all 15 milestone photos, they were recreated so nothing held up delivery.
                         </p>
                     </div>
                 </div>
