@@ -12,6 +12,14 @@ export interface DownloadLink {
     comingSoon?: boolean;
 }
 
+export interface Screenshot {
+    /** Path without the "-light.jpg" / "-dark.jpg" ending */
+    src: string;
+    alt: string;
+    /** Where the enlarged view starts on a narrow screen: 0 = left edge, 1 = right */
+    focus?: number;
+}
+
 export interface Product {
     id: string;
     name: string;
@@ -22,6 +30,8 @@ export interface Product {
     previewAlt: string;
     /** Where the enlarged screenshot starts on a narrow screen: 0 = left edge, 1 = right */
     previewFocus: number;
+    /** Extra screenshots shown after the preview, as a carousel */
+    gallery?: Screenshot[];
     features: string[];
     platforms: Platform[];
     downloads: DownloadLink[];
@@ -41,6 +51,19 @@ export const products: Product[] = [
         icon: "/products/buddi/icon.png",
         previewAlt: "buddi open from the macOS menu bar, showing quick notes",
         previewFocus: 0.87,
+        gallery: [
+            { src: "/products/buddi/gallery/clipboard-history", alt: "buddi: Clipboard history" },
+            { src: "/products/buddi/gallery/recorder", alt: "buddi: Screen recorder" },
+            { src: "/products/buddi/gallery/audio-recording", alt: "buddi: Audio recording", focus: 0.87 },
+            { src: "/products/buddi/gallery/area-selection", alt: "buddi: Choosing an area to record" },
+            { src: "/products/buddi/gallery/system-monitor", alt: "buddi: System monitor" },
+            { src: "/products/buddi/gallery/other", alt: "buddi: Keep awake and cleaning mode" },
+            { src: "/products/buddi/gallery/windows-quick-notes", alt: "buddi: Quick notes on Windows" },
+            { src: "/products/buddi/gallery/windows-clipboard-history", alt: "buddi: Clipboard history on Windows" },
+            { src: "/products/buddi/gallery/windows-recorder", alt: "buddi: Screen recorder on Windows" },
+            { src: "/products/buddi/gallery/windows-system-monitor", alt: "buddi: System monitor on Windows" },
+            { src: "/products/buddi/gallery/windows-other", alt: "buddi: Keep awake and cleaning mode on Windows" },
+        ],
         features: [
             "Quick Notes that save as you type",
             "Clipboard History: search, pick an item and it is pasted for you",
@@ -79,6 +102,22 @@ export const products: Product[] = [
         icon: "/products/blankr/icon.png",
         previewAlt: "The blankr. editor with its menu bar panel open behind it",
         previewFocus: 0.3,
+        gallery: [
+            { src: "/products/blankr/gallery/code", alt: "blankr: Code viewer" },
+            { src: "/products/blankr/gallery/markdown", alt: "blankr: Rendered Markdown" },
+            { src: "/products/blankr/gallery/quick-notes", alt: "blankr: Quick notes" },
+            { src: "/products/blankr/gallery/clipboard-history", alt: "blankr: Clipboard history" },
+            { src: "/products/blankr/gallery/recorder", alt: "blankr: Screen recorder" },
+            { src: "/products/blankr/gallery/audio-recording", alt: "blankr: Audio recording", focus: 0.87 },
+            { src: "/products/blankr/gallery/area-selection", alt: "blankr: Choosing an area to record" },
+            { src: "/products/blankr/gallery/system-monitor", alt: "blankr: System monitor" },
+            { src: "/products/blankr/gallery/other", alt: "blankr: Keep awake and cleaning mode" },
+            { src: "/products/blankr/gallery/windows-quick-notes", alt: "blankr: Quick notes on Windows" },
+            { src: "/products/blankr/gallery/windows-clipboard-history", alt: "blankr: Clipboard history on Windows" },
+            { src: "/products/blankr/gallery/windows-recorder", alt: "blankr: Screen recorder on Windows" },
+            { src: "/products/blankr/gallery/windows-system-monitor", alt: "blankr: System monitor on Windows" },
+            { src: "/products/blankr/gallery/windows-other", alt: "blankr: Keep awake and cleaning mode on Windows" },
+        ],
         features: [
             "Browser-style tabs, restored exactly as you left them",
             "Auto-saves every tab on close or quit - no save dialog, never overwrites a file",
