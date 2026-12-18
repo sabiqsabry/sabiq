@@ -43,7 +43,7 @@ export const ProjectCard = memo(function ProjectCard({ title, category, descript
             ref={cardRef}
             className={`transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
-            <Card className="overflow-hidden group hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors h-full flex flex-col">
+            <Card className="overflow-hidden group hover:border-neutral-300 dark:hover:border-neutral-700 hover-lift h-full flex flex-col">
                 <ProjectThumbnail category={category} icon={icon} index={index} className="h-48 w-full flex-shrink-0" />
 
                 <div className="p-6 flex flex-col flex-grow">

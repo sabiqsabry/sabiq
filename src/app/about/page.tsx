@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { CtaSection } from "@/components/cta-section";
 
 const skills = {
@@ -13,15 +14,17 @@ const experience: { role: string; company: string; period: string; location: str
     { role: "Senior Web Developer", company: "Tactik AU", period: "May 2021 – Dec 2022", location: "Melbourne, Victoria · Remote" },
     { role: "Web Developer", company: "Cursor", period: "Nov 2021 – Jan 2022", location: "Colombo, Western Province, Sri Lanka" },
     { role: "Web Developer", company: "Nonversal", period: "Sep 2020 – Jan 2022", location: "Colombo, Western Province, Sri Lanka" },
+    { role: "Teaching Assistant", company: "Kent Institute", period: "May 2017 – Dec 2021", location: "Colombo, Western Province, Sri Lanka" },
     { role: "Senior Web Developer", company: "the Radiant", period: "Jan 2021 – May 2021", location: "Colombo, Western Province, Sri Lanka" },
     { role: "Junior Web Developer", company: "UNIQ Solutions", period: "Aug 2020 – Oct 2020", location: "Colombo, Western Province, Sri Lanka" },
-    { role: "Teaching Assistant", company: "Kent Institute", period: "May 2017 – Dec 2021", location: "Colombo, Western Province, Sri Lanka" },
 ];
 
 const education = [
     { degree: "MSc Artificial Intelligence", school: "Asia Pacific University, Malaysia", period: "2024-2025", details: "GPA: 3.6" },
     { degree: "BSc (Hons) Computer Science", school: "University of Westminster, UK", period: "2018-2023", details: "Upper Second Class" },
 ];
+
+export const metadata = pageMetadata("/about", "About Sabiq Sabry | Forward Deployed Engineer", "Skills, experience and education of Sabiq Sabry, a Forward Deployed Engineer and full-stack developer working in AI and machine learning.");
 
 export default function AboutPage() {
     return (

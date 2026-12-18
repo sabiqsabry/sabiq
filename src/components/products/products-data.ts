@@ -18,6 +18,10 @@ export interface Product {
     tagline: string;
     description: string;
     icon: string;
+    /** Describes the screenshot at /products/<id>/preview-{light,dark}.jpg */
+    previewAlt: string;
+    /** Where the enlarged screenshot starts on a narrow screen: 0 = left edge, 1 = right */
+    previewFocus: number;
     features: string[];
     platforms: Platform[];
     downloads: DownloadLink[];
@@ -35,6 +39,8 @@ export const products: Product[] = [
         description:
             "buddi keeps the few tools you actually reach for in one small place: click its icon in your macOS menu bar or Windows system tray and a panel opens with quick notes, clipboard history, a screen and audio recorder, a system monitor, an app manager, a cleaner and a couple of utilities. No account, no editor to install. It is the panel from blankr. as an app of its own.",
         icon: "/products/buddi/icon.png",
+        previewAlt: "buddi open from the macOS menu bar, showing quick notes",
+        previewFocus: 0.87,
         features: [
             "Quick Notes that save as you type",
             "Clipboard History: search, pick an item and it is pasted for you",
@@ -71,6 +77,8 @@ export const products: Product[] = [
         description:
             "blankr. is a minimal, zero-distraction notes app for macOS and Windows, built around one idea: open it, write, close it. Tabs come back exactly as you left them, and every tab is saved for you, with no save dialog. Version 2 is a rewrite in Rust that adds Windows and a panel in your menu bar or system tray: the same tools as buddi, built in.",
         icon: "/products/blankr/icon.png",
+        previewAlt: "The blankr. editor with its menu bar panel open behind it",
+        previewFocus: 0.3,
         features: [
             "Browser-style tabs, restored exactly as you left them",
             "Auto-saves every tab on close or quit - no save dialog, never overwrites a file",
@@ -107,6 +115,8 @@ export const products: Product[] = [
         description:
             "Drive or Ride? answers one everyday question: for this trip, right now, is it cheaper to take your own vehicle or book a ride? Enter a start, a destination, and what you drive, and it compares your fuel cost against estimated PickMe and Uber fares for tuks, bikes, and cars.\n\nEstimates are adjusted for live traffic, time of day, and weather, using traffic-aware routing from Google Maps Platform. Sri Lanka is the main market; a few other countries work with fares you enter yourself.\n\nThe fare model is calibrated from real trips and keeps improving through anonymous quotes: enter the real fare you were offered and, if you choose to share it, a rounded, anonymous record helps tune future estimates. No names, place names, or device ids are ever stored.\n\nThe interface follows Apple's Liquid Glass style in light and dark themes, built with React, TypeScript, and Vite. Fares are modelled and clearly labelled as estimates.",
         icon: "/products/drive-or-ride/icon.png",
+        previewAlt: "Drive or Ride comparing the cost of driving from Colombo Fort to Kandy with ride fares",
+        previewFocus: 0.8,
         features: [
             "Fuel cost vs. PickMe / Uber fares for tuks, bikes, and cars",
             "Traffic-aware routing with live traffic, time of day, and weather",
@@ -139,6 +149,8 @@ export const products: Product[] = [
         description:
             "Mermaid on Steroids helps turn Mermaid code into cleaner, more readable diagrams using ELK layout, with high-quality SVG, PNG, and PDF exports plus an evolving bridge to Excalidraw for editable workflows.\n\nTurn Mermaid code into cleaner ELK-powered diagrams with polished exports and Excalidraw handoff support.",
         icon: "/products/mermaid-on-steroids/icon.png",
+        previewAlt: "Mermaid on Steroids showing diagram code beside its rendered preview",
+        previewFocus: 0.6,
         features: [
             "ELK-powered Mermaid rendering for cleaner graph layouts",
             "High-quality single-page SVG, PNG, and PDF exports",

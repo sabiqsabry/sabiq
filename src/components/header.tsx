@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useState, useEffect } from "react"
 import { AnimatePresence, motion } from "framer-motion"
+import { ThemeButton } from "@/components/mode-toggle"
 
 const navItems = [
     { name: "Home", href: "/" },
@@ -63,13 +64,20 @@ export function Header() {
                                     key={item.href}
                                     href={item.href}
                                     className={cn(
-                                        "px-4 py-2 rounded-full text-sm font-medium transition-colors",
+                                        "relative px-4 py-2 rounded-full text-sm font-medium transition-colors",
                                         isActive
-                                            ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50"
+                                            ? "text-neutral-900 dark:text-neutral-50"
                                             : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 hover:bg-neutral-200 dark:hover:bg-neutral-800"
                                     )}
                                 >
-                                    {item.name}
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="nav-highlight"
+                                            className="absolute inset-0 rounded-full bg-neutral-200 dark:bg-neutral-800"
+                                            transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                                        />
+                                    )}
+                                    <span className="relative">{item.name}</span>
                                 </Link>
                             )
                         })}
@@ -77,6 +85,7 @@ export function Header() {
 
                     {/* Contact Button & Mobile Toggle */}
                     <div className="flex items-center gap-2">
+                        <ThemeButton />
                         <Button
                             asChild
                             variant="outline"

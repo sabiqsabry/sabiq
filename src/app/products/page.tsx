@@ -1,11 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import { ProductsList } from "@/components/products/products-list";
 import { CtaSection } from "@/components/cta-section";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-    title: "Products | Sabiq Sabry",
-    description: "Apps and tools built by Sabiq Sabry - available on macOS, Windows, iOS, and Android.",
-};
+export const metadata = pageMetadata("/products", "Apps and Tools | Sabiq Sabry", "buddi, blankr., Drive or Ride? and Mermaid on Steroids: free apps and web tools built by Sabiq Sabry.");
 
 export default function ProductsPage() {
     return (

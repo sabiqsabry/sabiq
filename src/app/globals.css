@@ -53,3 +53,24 @@ body {
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
 }
 
+
+/* One hover treatment for every clickable card */
+@utility hover-lift {
+  transition-property: translate, box-shadow, border-color, background-color;
+  transition-duration: 0.3s;
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+  }
+}
+
+/* Visitors who ask their system for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

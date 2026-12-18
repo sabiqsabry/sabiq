@@ -14,7 +14,7 @@ export function CalendarCard() {
             className="block h-full"
             aria-label="Buy me a coffee - opens Buy Me a Coffee in a new tab"
         >
-            <Card className="h-full flex flex-col justify-between hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
+            <Card className="h-full flex flex-col justify-between hover:border-neutral-300 dark:hover:border-neutral-700 hover-lift">
                 <CardHeader className="pb-6">
                     <Coffee
                         className="w-10 h-10 mb-2 text-neutral-500 dark:text-neutral-400"

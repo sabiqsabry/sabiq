@@ -17,7 +17,7 @@ export function WorkSplitHero({
     onClientClick,
 }: WorkSplitHeroProps) {
     const cardClass =
-        "group text-left w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-8 md:p-10 min-h-[240px] md:min-h-[280px] flex flex-col justify-between transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900/80 active:scale-[0.99]";
+        "group text-left w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-8 md:p-10 min-h-[240px] md:min-h-[280px] flex flex-col justify-between hover-lift hover:bg-neutral-50 dark:hover:bg-neutral-900/80 active:scale-[0.99]";
 
     return (
         <section className="pt-12 md:pt-20 pb-8 md:pb-12">

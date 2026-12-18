@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardTitle, CardDescription } from "@/components/ui/card"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ProjectThumbnail } from "@/components/work/project-thumbnail"
@@ -12,6 +12,8 @@ const FEATURED_TITLES = ["Multimodal Pneumonia Diagnosis", "ONCO - AI Cancer Dia
 const projects = FEATURED_TITLES.flatMap((title) => allProjects.filter((p) => p.title === title))
 
 export function FeaturedProjectsCard() {
+    const reduceMotion = useReducedMotion()
+
     return (
         <Card className="h-full flex flex-col overflow-hidden group hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors">
             <div className="p-6 pb-4">
@@ -35,7 +37,7 @@ export function FeaturedProjectsCard() {
                 <div className="flex overflow-hidden w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                     <motion.div
                         className="flex gap-4 px-2"
-                        animate={{ x: ["0%", "-50%"] }}
+                        animate={reduceMotion ? undefined : { x: ["0%", "-50%"] }}
                         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                         style={{ width: "fit-content" }}
                     >

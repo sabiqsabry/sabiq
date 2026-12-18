@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { Mail, MapPin, Phone, Github, Linkedin, Twitter } from "lucide-react"
-import { CtaSection } from "@/components/cta-section"
 import { ContactPhoneLink } from "@/components/contact-phone-link"
 import { CONTACT } from "@/lib/contact"
 import Link from "next/link"
@@ -190,8 +189,6 @@ export default function ContactPage() {
                     </CardContent>
                 </Card>
             </div>
-
-            <CtaSection />
         </div>
     )
 }

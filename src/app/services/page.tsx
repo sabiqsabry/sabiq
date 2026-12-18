@@ -1,6 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { ServicesList } from "@/components/services/services-list";
 import { CtaSection } from "@/components/cta-section";
 import { ClientWorkTeaser } from "@/components/services/client-work-teaser";
+
+export const metadata = pageMetadata("/services", "AI, Web and Mobile Development Services | Sabiq Sabry", "Machine learning, web and mobile app development for businesses in Sri Lanka, the UAE and the UK.");
 
 export default function ServicesPage() {
     return (

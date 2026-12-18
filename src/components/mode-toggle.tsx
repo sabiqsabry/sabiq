@@ -43,3 +43,22 @@ export function ModeToggle() {
         </div>
     )
 }
+
+/** Single sun/moon button for the header; the icon follows the page's dark class */
+export function ThemeButton() {
+    const { setTheme, theme } = useTheme()
+
+    return (
+        <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Switch between light and dark theme"
+            title="Switch theme"
+        >
+            <Moon className="h-4 w-4 dark:hidden" />
+            <Sun className="hidden h-4 w-4 dark:block" />
+        </Button>
+    )
+}

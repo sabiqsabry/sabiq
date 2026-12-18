@@ -6,13 +6,14 @@ import { WorkSplitHero } from "@/components/work/work-split-hero";
 import { CtaSection } from "@/components/cta-section";
 import { Button } from "@/components/ui/button";
 import { NovusianBrand } from "@/components/services/novusian-brand";
-import { ClientProjectsGrid } from "@/components/services/client-projects-grid";
+import { ClientProjectsGrid, clientProjects } from "@/components/services/client-projects-grid";
 import { projects } from "@/components/work/projects-data";
 
-const CLIENT_CASE_STUDY_COUNT = 4;
+const VISIBLE_PROJECTS = 9;
 
 export default function WorkPage() {
     const [selectedCategory, setSelectedCategory] = useState<string>("All");
+    const [showAll, setShowAll] = useState(false);
 
     const scrollToSection = useCallback((id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -43,7 +44,7 @@ export default function WorkPage() {
         <div className="max-w-7xl mx-auto px-6 pb-20">
             <WorkSplitHero
                 personalCount={projects.length}
-                clientCount={CLIENT_CASE_STUDY_COUNT}
+                clientCount={clientProjects.length}
                 onPersonalClick={() => scrollToSection("personal-work")}
                 onClientClick={() => scrollToSection("client-work")}
             />
@@ -70,7 +71,10 @@ export default function WorkPage() {
                     <Button
                         key={category}
                         variant={selectedCategory === category ? "default" : "outline"}
-                        onClick={() => setSelectedCategory(category)}
+                        onClick={() => {
+                            setSelectedCategory(category);
+                            setShowAll(false);
+                        }}
                         className="rounded-full px-6"
                     >
                         {category}
@@ -80,14 +84,27 @@ export default function WorkPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 mb-12">
                 {filteredProjects.map((project, idx) => (
-                    <ProjectCard 
-                        key={project.href || project.title} 
-                        {...project} 
-                        index={projects.indexOf(project)}
-                        priority={idx < 6}
-                    />
+                    // Hidden rather than unrendered, so search engines still see every project
+                    <div
+                        key={project.href || project.title}
+                        className={showAll || idx < VISIBLE_PROJECTS ? "" : "hidden"}
+                    >
+                        <ProjectCard
+                            {...project}
+                            index={projects.indexOf(project)}
+                            priority={idx < 6}
+                        />
+                    </div>
                 ))}
             </div>
+
+            {!showAll && filteredProjects.length > VISIBLE_PROJECTS && (
+                <div className="flex justify-center mb-4">
+                    <Button variant="outline" size="lg" className="rounded-full px-8" onClick={() => setShowAll(true)}>
+                        Show all {filteredProjects.length} projects
+                    </Button>
+                </div>
+            )}
 
             {filteredProjects.length === 0 && (
                 <div className="text-center py-12">
@@ -128,7 +145,9 @@ export default function WorkPage() {
                 </div>
             </section>
 
-            <CtaSection />
+            <div className="mt-20">
+                <CtaSection />
+            </div>
         </div>
     );
 }

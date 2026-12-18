@@ -11,7 +11,7 @@ import { CrysbroCard } from "@/components/services/crysbro-card";
 import { BifestaCard } from "@/components/services/bifesta-card";
 import { StoneGalleryCard } from "@/components/services/stone-gallery-card";
 
-const projects = [
+export const clientProjects: { id: string; title: string; category: string; description: string; logo: string; image: string; preview?: string }[] = [
     {
         id: "bifesta",
         title: "Bifesta Sri Lanka",
@@ -19,6 +19,7 @@ const projects = [
         description: "A trilingual storefront for a Japanese skincare brand, with a dashboard for orders, stock and suppliers - the shop runs itself from day one.",
         logo: "/projects/bifesta/logo-white.png",
         image: "/projects/bifesta/logo-white.png",
+        preview: "/projects/bifesta/hero.jpg",
     },
     {
         id: "stone-gallery",
@@ -27,6 +28,7 @@ const projects = [
         description: "A 118-page catalogue site for a Colombo marble and granite showroom - 76 stones, filters, search, project galleries and one-tap enquiries.",
         logo: "/projects/stone-gallery/logo-white.png",
         image: "/projects/stone-gallery/logo-white.png",
+        preview: "/projects/stone-gallery/hero.jpg",
     },
     {
         id: "crysbro",
@@ -35,6 +37,7 @@ const projects = [
         description: "A 93-route corporate site for Sri Lanka's leading chicken producer - full product catalogue, recipes, news and careers, built from Figma to static export.",
         logo: "/projects/crysbro/logo.png",
         image: "/projects/crysbro/logo.png",
+        preview: "/projects/crysbro/hero.png",
     },
     {
         id: "lighthouse",
@@ -43,6 +46,7 @@ const projects = [
         description: "A premium digital platform showcasing a legacy of massive historical events and international concerts.",
         logo: "/projects/lighthouse/logo-white.jpg",
         image: "/projects/lighthouse/logo-white.jpg",
+        preview: "/projects/lighthouse/screenshot-1.png",
     },
     {
         id: "clinical-flow",
@@ -59,6 +63,7 @@ const projects = [
         description: "Self-service Korean-style photo booth kiosk on Raspberry Pi - capture, compositing, and dye-sub print with zero staff.",
         logo: "/projects/lamissis-booth/logo.png",
         image: "/projects/lamissis-booth/logo.png",
+        preview: "/projects/lamissis-booth/hero.png",
     },
 ];
 
@@ -90,19 +95,28 @@ export function ClientProjectsGrid({ showHeader = true }: ClientProjectsGridProp
 
     const grid = (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-                    {projects.map((project) => (
+                    {clientProjects.map((project) => (
                         <div 
                             key={project.id}
-                            className="group cursor-pointer border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden bg-white dark:bg-neutral-950 transition-all hover:shadow-xl hover:-translate-y-1 block h-full flex flex-col"
+                            className="group cursor-pointer border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden bg-white dark:bg-neutral-950 hover-lift block h-full flex flex-col"
                             onClick={() => setSelectedProject(project.id)}
                         >
-                            <div className="relative h-56 w-full bg-black overflow-hidden group-hover:opacity-90 transition-opacity p-8">
+                            <div className="relative h-56 w-full bg-black overflow-hidden p-8">
                                 <Image
                                     src={project.image}
                                     alt={project.title}
                                     fill
                                     className="object-contain p-8"
                                 />
+                                {project.preview && (
+                                    <Image
+                                        src={project.preview}
+                                        alt=""
+                                        fill
+                                        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                                        className="object-cover object-top opacity-0 transition-opacity duration-500 [@media(hover:hover)]:group-hover:opacity-100"
+                                    />
+                                )}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent flex flex-col justify-end p-6">
                                 </div>
                             </div>

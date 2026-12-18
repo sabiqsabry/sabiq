@@ -7,7 +7,7 @@ import { AwardsCard } from "./cards/awards-badge"
 
 export function BentoGrid() {
     return (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[180px]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[minmax(180px,auto)]">
 
             {/* Row 1 & 2 Left - Featured Projects (Large) */}
             <div className="col-span-2 md:col-span-2 row-span-2">

@@ -23,7 +23,7 @@ export function LocationCard() {
     return (
         <Card className="h-full relative overflow-hidden flex flex-col p-6 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300 group cursor-pointer">
             {/* World Map - More visible on hover - showing entire world */}
-            <div className="absolute inset-0 opacity-30 dark:opacity-20 pointer-events-none group-hover:opacity-100 dark:group-hover:opacity-90 transition-opacity duration-300 overflow-hidden flex items-center justify-center p-4">
+            <div className="absolute inset-0 opacity-70 dark:opacity-50 pointer-events-none group-hover:opacity-100 dark:group-hover:opacity-90 transition-opacity duration-300 overflow-hidden flex items-start justify-center p-4">
                 {mounted && (
                     <div className="w-full h-full flex items-center justify-center">
                         <WorldMap
@@ -44,7 +44,7 @@ export function LocationCard() {
                                 if (!country) {
                                     return {
                                         fill: "#d1d5db",
-                                        fillOpacity: 0.3,
+                                        fillOpacity: 0.9,
                                         stroke: "#9ca3af",
                                         strokeWidth: 0.5,
                                         strokeOpacity: 0.5,

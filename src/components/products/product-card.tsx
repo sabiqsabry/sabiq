@@ -6,6 +6,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone } from "lucide-react"
 import { Product, Platform } from "./products-data"
+import { ProductScreenshot } from "./product-screenshot"
 
 type IconProps = { className?: string }
 
@@ -67,23 +68,27 @@ export function ProductCard({ product }: ProductCardProps) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden"
         >
-            {/* Top section */}
-            <div className="p-8 md:p-10 flex flex-col md:flex-row gap-8">
+            {/* Top section: screenshot first on mobile, beside the details on desktop */}
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+                {/* Screenshot */}
+                <div className="flex items-center p-4 sm:p-6 lg:p-8 lg:order-2 lg:col-span-7 bg-neutral-50 dark:bg-neutral-950/60 border-b lg:border-b-0 lg:border-l border-neutral-100 dark:border-neutral-800">
+                    <ProductScreenshot id={product.id} alt={product.previewAlt} focus={product.previewFocus} />
+                </div>
+
+                <div className="p-6 sm:p-8 md:p-10 lg:col-span-5 flex flex-col gap-6">
                 {/* Icon */}
-                <div className="flex-shrink-0">
-                    <div className="w-24 h-24 md:w-28 md:h-28 rounded-[28px] overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800">
-                        <Image
-                            src={product.icon}
-                            alt={`${product.name} icon`}
-                            width={112}
-                            height={112}
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
+                <div className="w-20 h-20 rounded-[22px] overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800">
+                    <Image
+                        src={product.icon}
+                        alt={`${product.name} icon`}
+                        width={80}
+                        height={80}
+                        className="w-full h-full object-cover"
+                    />
                 </div>
 
                 {/* Info */}
-                <div className="flex-1 space-y-4">
+                <div className="space-y-4">
                     {/* Name + platforms */}
                     <div className="flex flex-col gap-1">
                         <div className="flex flex-wrap items-center gap-[15px]">
@@ -127,7 +132,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     </div>
 
                     {/* Description */}
-                    <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed whitespace-pre-line line-clamp-4">
+                    <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed whitespace-pre-line line-clamp-4 lg:line-clamp-none">
                         {product.description.split("\n\n")[0]}
                     </p>
 
@@ -209,13 +214,14 @@ export function ProductCard({ product }: ProductCardProps) {
                         )}
                     </div>
                 </div>
+                </div>
             </div>
 
             {/* Divider */}
             <div className="border-t border-neutral-100 dark:border-neutral-800" />
 
             {/* Features */}
-            <div className="px-8 md:px-10 py-6">
+            <div className="px-6 sm:px-8 md:px-10 py-6">
                 <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-600 mb-4">
                     Key Features
                 </h3>

@@ -14,7 +14,7 @@ export function Footer() {
                         SABIQSABRY
                     </Link>
                     <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                        © Sabiq Sabry 2025,<br />All rights reserved.
+                        © Sabiq Sabry {new Date().getFullYear()},<br />All rights reserved.
                     </p>
                     <p className="text-sm text-neutral-500 dark:text-neutral-400">
                         <a
@@ -56,7 +56,7 @@ export function Footer() {
                     <h4 className="font-semibold mb-4">Creative</h4>
                     <ul className="space-y-2 text-sm text-neutral-500 dark:text-neutral-400">
                         <li><Link href="/work" className="hover:text-neutral-900 dark:hover:text-neutral-50">Work</Link></li>
-                        <li><Link href="/products" className="hover:text-neutral-900 dark:hover:text-neutral-50">Projects</Link></li>
+                        <li><Link href="/work#personal-work" className="hover:text-neutral-900 dark:hover:text-neutral-50">Projects</Link></li>
                         <li><Link href="/products" className="hover:text-neutral-900 dark:hover:text-neutral-50">Products</Link></li>
                     </ul>
                 </div>

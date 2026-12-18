@@ -22,39 +22,24 @@ const playfair = Playfair_Display({
 
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { MotionProvider } from "@/components/motion-provider";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sabiq.dev"),
-  title: "Sabiq Sabry | Forward Deployed Engineer",
-  description: "Forward Deployed Engineer building intelligent systems.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata(
+    "/",
+    "Sabiq Sabry | Forward Deployed Engineer",
+    "Sabiq Sabry is a Forward Deployed Engineer building AI systems, web platforms and mobile apps, based between Sri Lanka and Malaysia.",
+  ),
+  // Each page sets its own canonical address, so none is inherited from here
+  alternates: undefined,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.png", type: "image/png" },
     ],
     apple: "/apple-icon.png",
-  },
-  openGraph: {
-    title: "Sabiq Sabry | Forward Deployed Engineer",
-    description: "Forward Deployed Engineer building intelligent systems.",
-    url: "https://sabiq.dev",
-    siteName: "Sabiq Sabry | Portfolio",
-    images: [
-      {
-        url: "/icon.png",
-        width: 800,
-        height: 800,
-        alt: "Sabiq Sabry Portfolio",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sabiq Sabry | Forward Deployed Engineer",
-    description: "Forward Deployed Engineer building intelligent systems.",
-    images: ["/icon.png"],
   },
 };
 
@@ -84,11 +69,13 @@ export default function RootLayout({
             `,
           }}
         />
-        <Header />
-        <main className="min-h-screen pt-24">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <main className="min-h-screen pt-24">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>
