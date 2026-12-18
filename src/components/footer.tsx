@@ -58,6 +58,7 @@ export function Footer() {
                         <li><Link href="/work" className="hover:text-neutral-900 dark:hover:text-neutral-50">Work</Link></li>
                         <li><Link href="/work#personal-work" className="hover:text-neutral-900 dark:hover:text-neutral-50">Projects</Link></li>
                         <li><Link href="/products" className="hover:text-neutral-900 dark:hover:text-neutral-50">Products</Link></li>
+                        <li><Link href="/blog" className="hover:text-neutral-900 dark:hover:text-neutral-50">Blog</Link></li>
                     </ul>
                 </div>
 

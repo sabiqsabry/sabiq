@@ -42,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw blog material, kept off GitHub until formatted
+/blog-posts/_inbox/*
+!/blog-posts/_inbox/.gitkeep

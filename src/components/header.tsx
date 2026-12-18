@@ -14,8 +14,13 @@ const navItems = [
     { name: "Work", href: "/work" },
     { name: "Services", href: "/services" },
     { name: "Products", href: "/products" },
+    { name: "Blog", href: "/blog" },
     { name: "About", href: "/about" },
 ]
+
+// The Blog tab stays highlighted while an article is open
+const isCurrent = (pathname: string, href: string) =>
+    pathname === href || (href === "/blog" && pathname.startsWith("/blog/"))
 
 export function Header() {
     const pathname = usePathname()
@@ -52,13 +57,13 @@ export function Header() {
 
                     {/* Desktop Nav - Pill Shape */}
                     <nav className={cn(
-                        "hidden md:flex items-center gap-1 rounded-full px-2 py-2 transition-all duration-300",
+                        "hidden min-[820px]:flex items-center gap-1 rounded-full px-2 py-2 transition-all duration-300",
                         scrolled
                             ? "bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
                             : "bg-white/60 dark:bg-neutral-900/60 backdrop-blur-sm border border-neutral-200/50 dark:border-neutral-800/50"
                     )}>
                         {navItems.map((item) => {
-                            const isActive = pathname === item.href
+                            const isActive = isCurrent(pathname, item.href)
                             return (
                                 <Link
                                     key={item.href}
@@ -90,7 +95,7 @@ export function Header() {
                             asChild
                             variant="outline"
                             className={cn(
-                                "hidden md:inline-flex rounded-full transition-all duration-300",
+                                "hidden min-[820px]:inline-flex rounded-full transition-all duration-300",
                                 !scrolled && "bg-white/60 backdrop-blur-sm border-neutral-200/50"
                             )}
                         >
@@ -100,7 +105,7 @@ export function Header() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="md:hidden rounded-full"
+                            className="min-[820px]:hidden rounded-full"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         >
                             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -116,11 +121,11 @@ export function Header() {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed inset-0 z-40 bg-white dark:bg-neutral-950 pt-24 px-6 md:hidden"
+                        className="fixed inset-0 z-40 bg-white dark:bg-neutral-950 pt-24 px-6 min-[820px]:hidden"
                     >
                         <nav className="flex flex-col gap-4 text-2xl font-medium">
                             {navItems.map((item) => {
-                                const isActive = pathname === item.href
+                                const isActive = isCurrent(pathname, item.href)
                                 return (
                                     <Link
                                         key={item.href}
