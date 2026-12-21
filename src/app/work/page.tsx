@@ -91,7 +91,7 @@ export default function WorkPage() {
                     >
                         <ProjectCard
                             {...project}
-                            index={projects.indexOf(project)}
+                            index={projects.length - 1 - projects.indexOf(project)}
                             priority={idx < 6}
                         />
                     </div>

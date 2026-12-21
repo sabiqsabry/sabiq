@@ -74,3 +74,29 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Animated scenes behind the project thumbnails on /work and the home page.
+   Transform, opacity and dash offset only, so they stay cheap. */
+@keyframes pt-flow { to { stroke-dashoffset: -24; } }
+@keyframes pt-pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes pt-fill { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 60%, 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pt-scroll { from { transform: translateY(0); } to { transform: translateY(-48px); } }
+@keyframes pt-cross { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(var(--pt-dist, 100px)); opacity: 0; } }
+@keyframes pt-draw { 0% { stroke-dashoffset: var(--pt-len, 300); } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes pt-blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes pt-slide { 0%, 20% { transform: translateX(0); } 50%, 70% { transform: translateX(var(--pt-dist, 56px)); } 100% { transform: translateX(0); } }
+@keyframes pt-hop { 0%, 100% { opacity: .2; } 10%, 30% { opacity: 1; } }
+@keyframes pt-sway { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.pt-scene [class^="pt-a-"], .pt-scene [class*=" pt-a-"] { transform-box: fill-box; transform-origin: center; }
+.pt-a-flow { stroke-dasharray: 4 8; animation: pt-flow 1.4s linear infinite; }
+.pt-a-pulse { animation: pt-pulse 2.6s ease-in-out infinite; }
+.pt-a-fill { transform-origin: left center !important; animation: pt-fill 4.8s ease-in-out infinite; }
+.pt-a-scroll { animation: pt-scroll 3.6s linear infinite; }
+.pt-a-cross { animation: pt-cross 3.2s ease-in infinite; }
+.pt-a-draw { stroke-dasharray: var(--pt-len, 300); animation: pt-draw 4.5s ease-in-out infinite; }
+.pt-a-blink { animation: pt-blink 2.4s ease-in-out infinite; }
+.pt-a-slide { animation: pt-slide 5s ease-in-out infinite; }
+.pt-a-hop { animation: pt-hop 6s linear infinite; }
+.pt-a-sway { animation: pt-sway 4s ease-in-out infinite; }
+.group:hover .pt-a-flow, .group:hover .pt-a-cross, .group:hover .pt-a-scroll { animation-duration: .9s; }

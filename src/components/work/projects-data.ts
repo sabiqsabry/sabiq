@@ -1,10 +1,12 @@
 import {
     Bot,
+    Banknote,
     Boxes,
     Camera,
     Car,
     Clapperboard,
     CloudSun,
+    Briefcase,
     Flame,
     House,
     Leaf,
@@ -15,11 +17,16 @@ import {
     Microscope,
     PiggyBank,
     Receipt,
+    Route,
     ShieldCheck,
     Smile,
+    SpellCheck,
     Sparkles,
     Stethoscope,
+    Activity,
     Tags,
+    TicketCheck,
+    Users,
     Wallet,
     type LucideIcon,
 } from "lucide-react"
@@ -27,7 +34,7 @@ import {
 /**
  * Personal projects shown on /work.
  *
- * To add one, append an entry below. `icon` is optional (any lucide-react icon);
+ * To add one, add an entry below with its `date`; the list sorts itself, newest first. `icon` is optional (any lucide-react icon);
  * without it the thumbnail uses the category's default icon. Categories with a
  * defined accent live in project-thumbnail.tsx.
  */
@@ -36,12 +43,15 @@ export interface Project {
     category: string
     description: string
     href: string
+    /** When the project was started (YYYY-MM-DD). The list is sorted newest first. */
+    date: string
     icon?: LucideIcon
 }
 
-export const projects: Project[] = [
+const unsorted: Project[] = [
     {
         title: "Drive or Ride?",
+        date: "2026-10-07",
         icon: Car,
         category: "Web App",
         description: "Is it cheaper to drive or take PickMe / Uber? Fuel, live traffic and ride fares compared for Sri Lanka. React, TypeScript, Google Maps.",
@@ -49,6 +59,7 @@ export const projects: Project[] = [
     },
     {
         title: "Carbon Compass",
+        date: "2026-01-27",
         icon: Leaf,
         category: "AI & ML",
         description: "AI-powered sustainability report analyser and emissions calculator. Fact-checks corporate climate claims using NLP. Python, React, FastAPI.",
@@ -56,6 +67,7 @@ export const projects: Project[] = [
     },
     {
         title: "Spa Ceylon AI Assistant",
+        date: "2026-01-14",
         icon: Sparkles,
         category: "AI & ML",
         description: "Claude-powered WhatsApp-style chatbot with ritual knowledge and Dosha quiz. Node.js, React, Claude AI.",
@@ -63,6 +75,7 @@ export const projects: Project[] = [
     },
     {
         title: "Gedara Rent",
+        date: "2026-01-13",
         icon: House,
         category: "Web App",
         description: "Full-stack rental marketplace with booking system and dashboards. Next.js 14, Stripe, Prisma.",
@@ -70,6 +83,7 @@ export const projects: Project[] = [
     },
     {
         title: "Pash - Finance Tracker",
+        date: "2026-01-08",
         icon: Wallet,
         category: "Web App",
         description: "AI-powered expense splitting and tracking with natural language input. Next.js, Gemini AI.",
@@ -77,6 +91,7 @@ export const projects: Project[] = [
     },
     {
         title: "Inventory Manager",
+        date: "2026-01-06",
         icon: Boxes,
         category: "Web App",
         description: "Manufacturing inventory system with production tracking and analytics. React, TypeScript.",
@@ -84,6 +99,7 @@ export const projects: Project[] = [
     },
     {
         title: "AlphabetBot",
+        date: "2025-12-25",
         icon: Bot,
         category: "Robotics",
         description: "Industrial robot programming to draw the alphabet using RAPID. ABB RobotStudio.",
@@ -91,6 +107,7 @@ export const projects: Project[] = [
     },
     {
         title: "Twitter Sentiment Analysis",
+        date: "2025-12-25",
         icon: Smile,
         category: "AI & ML",
         description: "Comparative study of BiLSTM vs DistilBERT for sentiment classification. PyTorch, Transformers.",
@@ -98,6 +115,7 @@ export const projects: Project[] = [
     },
     {
         title: "Multimodal Pneumonia Diagnosis",
+        date: "2025-10-15",
         icon: Stethoscope,
         category: "AI & ML",
         description: "Deep learning framework combining chest X-rays with medical records. 99.63% accuracy. Python, PyTorch.",
@@ -105,6 +123,7 @@ export const projects: Project[] = [
     },
     {
         title: "ONCO - AI Cancer Diagnosis",
+        date: "2020-10-08",
         icon: Microscope,
         category: "AI & ML",
         description: "AI-based cancer diagnosis platform using deep learning for medical prognosis. TensorFlow, Flask, Azure.",
@@ -112,6 +131,7 @@ export const projects: Project[] = [
     },
     {
         title: "Text Classification System",
+        date: "2025-06-12",
         icon: Tags,
         category: "AI & ML",
         description: "NLP sentiment analysis and spam detection with Streamlit interface. Scikit-learn.",
@@ -119,6 +139,7 @@ export const projects: Project[] = [
     },
     {
         title: "BAWT - Behavior Analysis",
+        date: "2022-12-29",
         icon: MessagesSquare,
         category: "AI & ML",
         description: "NLP model analyzing chat behavior and communication patterns.",
@@ -126,6 +147,7 @@ export const projects: Project[] = [
     },
     {
         title: "Private Ad-Block Extension",
+        date: "2025-10-15",
         icon: ShieldCheck,
         category: "Browser Extension",
         description: "Privacy-focused cross-browser ad-blocking with DNR. TypeScript.",
@@ -133,6 +155,7 @@ export const projects: Project[] = [
     },
     {
         title: "Hisaab - Expense Sharing",
+        date: "2025-08-03",
         icon: Receipt,
         category: "Web App",
         description: "Expense-sharing app with multi-currency support and PWA. React, TypeScript.",
@@ -140,6 +163,7 @@ export const projects: Project[] = [
     },
     {
         title: "Cling - Task Management",
+        date: "2025-10-17",
         icon: ListChecks,
         category: "Desktop App",
         description: "Cross-platform desktop task app built with Tauri. React, Rust.",
@@ -147,6 +171,7 @@ export const projects: Project[] = [
     },
     {
         title: "InstaSplash",
+        date: "2025-08-02",
         icon: Camera,
         category: "Mobile App",
         description: "Instagram clone with Unsplash API integration. Flutter, Dart.",
@@ -154,6 +179,7 @@ export const projects: Project[] = [
     },
     {
         title: "TikTok Clone",
+        date: "2025-08-02",
         icon: Clapperboard,
         category: "Mobile App",
         description: "Vertical video feed with autoplay and social features. Flutter.",
@@ -161,6 +187,7 @@ export const projects: Project[] = [
     },
     {
         title: "WhatsApp Clone",
+        date: "2025-06-05",
         icon: MessageCircle,
         category: "Mobile App",
         description: "Real-time chat with Socket.io. Flutter, Firebase.",
@@ -168,6 +195,7 @@ export const projects: Project[] = [
     },
     {
         title: "Uber Clone",
+        date: "2023-07-24",
         icon: MapPin,
         category: "Mobile App",
         description: "Ride-hailing app with GPS tracking. Flutter, Maps API.",
@@ -175,6 +203,7 @@ export const projects: Project[] = [
     },
     {
         title: "Budget Buddy",
+        date: "2024-02-25",
         icon: PiggyBank,
         category: "Mobile App",
         description: "Personal finance tracker with real-time sync. Flutter, Firebase.",
@@ -182,6 +211,7 @@ export const projects: Project[] = [
     },
     {
         title: "Weather & AQI Tracker",
+        date: "2023-05-23",
         icon: CloudSun,
         category: "Mobile App",
         description: "Native iOS weather app. Swift, iOS.",
@@ -189,9 +219,69 @@ export const projects: Project[] = [
     },
     {
         title: "Habit Ease",
+        date: "2025-06-04",
         icon: Flame,
         category: "Mobile App",
         description: "Daily habit tracker with streak counting. Flutter, Hive.",
         href: "https://github.com/sabiqsabry/habit-tracker",
     },
+    {
+        title: "Commercial Bank Revamp",
+        date: "2026-12-19",
+        icon: Banknote,
+        category: "Mobile App",
+        description: "Unofficial redesign concept for Commercial Bank of Sri Lanka's mobile and online banking, with made-up data. Flutter, React, TypeScript.",
+        href: "https://github.com/sabiqsabry/commercial-bank-revamp",
+    },
+    {
+        title: "JobAssistant Pro",
+        date: "2026-04-17",
+        icon: Briefcase,
+        category: "AI & ML",
+        description: "Finds jobs that fit your CV, writes a tailored CV and cover letter for each, and guides the application. You press submit. FastAPI, Playwright.",
+        href: "https://github.com/sabiqsabry/JobAssistant",
+    },
+    {
+        title: "Bug Report to Dev Ticket",
+        date: "2026-04-05",
+        icon: TicketCheck,
+        category: "AI & ML",
+        description: "Fine-tuned LLaMA-2 that turns a non-technical bug report into a structured developer ticket with severity and debugging steps. QLoRA, Python.",
+        href: "https://github.com/sabiqsabry/llmTrainer-assessment",
+    },
+    {
+        title: "Spelling Correction System",
+        date: "2025-06-11",
+        icon: SpellCheck,
+        category: "AI & ML",
+        description: "Fixes non-word and real-word spelling errors with edit distance and bigram probabilities, shown in a live Streamlit app. Python.",
+        href: "https://github.com/sabiqsabry/Spelling-Correction-System",
+    },
+    {
+        title: "Diabetes Prediction",
+        date: "2022-12-29",
+        icon: Activity,
+        category: "AI & ML",
+        description: "Diabetes prediction model built for an Applied AI module. Python, Jupyter.",
+        href: "https://github.com/sabiqsabry/diabetes_prediction",
+    },
+    {
+        title: "Bus Allocation & Pattern Analysis",
+        date: "2025-10-15",
+        icon: Route,
+        category: "Algorithms",
+        description: "Dijkstra and backtracking written from scratch, with no dictionaries, sets or graph libraries. Python.",
+        href: "https://github.com/sabiqsabry/Dijkstra-Backtrack-CSP-String-Analysis",
+    },
+    {
+        title: "User Directory App",
+        date: "2026-01-30",
+        icon: Users,
+        category: "Mobile App",
+        description: "Paginated user list with search, pull to refresh and profiles, using Clean Architecture. Flutter, Provider.",
+        href: "https://github.com/sabiqsabry/Gray-Corp-Task",
+    },
 ];
+
+// Newest first. Equal dates keep the order they are written in.
+export const projects: Project[] = [...unsorted].sort((a, b) => b.date.localeCompare(a.date))
