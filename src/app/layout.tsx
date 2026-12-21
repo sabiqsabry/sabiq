@@ -22,6 +22,7 @@ const playfair = Playfair_Display({
 
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { MotionProvider } from "@/components/motion-provider";
 
@@ -75,6 +76,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <WhatsAppButton />
         </MotionProvider>
         <Analytics />
       </body>
