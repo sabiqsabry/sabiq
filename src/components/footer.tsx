@@ -28,13 +28,13 @@ export function Footer() {
                         <ContactPhoneLink className="hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors" />
                     </p>
                     <div className="flex gap-4">
-                        <Link href="https://x.com/sabiqsabryy" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
+                        <Link href="https://x.com/sabiqsabryy" aria-label="Sabiq Sabry on X" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
                             <Twitter className="h-5 w-5" />
                         </Link>
-                        <Link href="https://github.com/sabiqsabry" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
+                        <Link href="https://github.com/sabiqsabry" aria-label="Sabiq Sabry on GitHub" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
                             <Github className="h-5 w-5" />
                         </Link>
-                        <Link href="https://linkedin.com/in/sabiqsabry" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
+                        <Link href="https://linkedin.com/in/sabiqsabry" aria-label="Sabiq Sabry on LinkedIn" className="text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-50">
                             <Linkedin className="h-5 w-5" />
                         </Link>
                     </div>

@@ -108,7 +108,7 @@ export default function ContactPage() {
 
                     <div className="flex gap-4 pt-4">
                         <Link
-                            href="https://x.com/sabiqsabryy"
+                            href="https://x.com/sabiqsabryy" aria-label="Sabiq Sabry on X"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-10 h-10 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
@@ -116,7 +116,7 @@ export default function ContactPage() {
                             <Twitter className="w-5 h-5 text-neutral-900 dark:text-white" />
                         </Link>
                         <Link
-                            href="https://github.com/sabiqsabry"
+                            href="https://github.com/sabiqsabry" aria-label="Sabiq Sabry on GitHub"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-10 h-10 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
@@ -124,7 +124,7 @@ export default function ContactPage() {
                             <Github className="w-5 h-5 text-neutral-900 dark:text-white" />
                         </Link>
                         <Link
-                            href="https://linkedin.com/in/sabiqsabry"
+                            href="https://linkedin.com/in/sabiqsabry" aria-label="Sabiq Sabry on LinkedIn"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-10 h-10 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
