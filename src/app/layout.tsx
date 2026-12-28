@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMetadata(
     "/",
-    "Sabiq Sabry | Forward Deployed Engineer",
-    "Sabiq Sabry is a Forward Deployed Engineer building AI systems, web platforms and mobile apps, based between Sri Lanka and Malaysia.",
+    "Sabiq Sabry | GTM Engineer",
+    "Sabiq Sabry is a GTM Engineer building AI systems, web platforms and mobile apps, based between Sri Lanka and Malaysia.",
   ),
   // Each page sets its own canonical address, so none is inherited from here
   alternates: undefined,

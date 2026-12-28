@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/motion/reveal";
 import { CtaSection } from "@/components/cta-section";
 
 const skills = {
@@ -24,7 +25,7 @@ const education = [
     { degree: "BSc (Hons) Computer Science", school: "University of Westminster, UK", period: "2018-2023", details: "Upper Second Class" },
 ];
 
-export const metadata = pageMetadata("/about", "About Sabiq Sabry | Forward Deployed Engineer", "Skills, experience and education of Sabiq Sabry, a Forward Deployed Engineer and full-stack developer working in AI and machine learning.");
+export const metadata = pageMetadata("/about", "About Sabiq Sabry | GTM Engineer", "Skills, experience and education of Sabiq Sabry, a GTM Engineer and full-stack developer working in AI and machine learning.");
 
 export default function AboutPage() {
     return (
@@ -34,12 +35,12 @@ export default function AboutPage() {
             <section className="space-y-8 mb-20">
                 <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-neutral-50">Sabiq Sabry</h1>
                 <p className="text-xl font-medium text-neutral-800 dark:text-neutral-200 leading-relaxed">
-                    A Forward Deployed Engineer and full-stack developer who enjoys building intelligent systems that solve real-world problems.
+                    A GTM Engineer and full-stack developer who enjoys building intelligent systems that solve real-world problems.
                 </p>
 
                 <div className="space-y-6 text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     <p>
-                        Hi! I'm Sabiq Sabry, a Forward Deployed Engineer based between Malaysia and Sri Lanka. Welcome to my corner of the Internet, where I showcase my work, projects, and the many things I'm exploring in AI and software development.
+                        Hi! I'm Sabiq Sabry, a GTM Engineer based between Malaysia and Sri Lanka. Welcome to my corner of the Internet, where I showcase my work, projects, and the many things I'm exploring in AI and software development.
                     </p>
                     <p>
                         I love working in the realm between machine learning and practical applications. Some things that excite me most are deep learning, computer vision, NLP, and building systems that transform data into actionable intelligence.
@@ -55,7 +56,7 @@ export default function AboutPage() {
                 <h2 className="text-2xl font-bold mb-8 text-neutral-900 dark:text-neutral-50">Skills</h2>
                 <div className="space-y-6">
                     {Object.entries(skills).map(([category, items]) => (
-                        <div key={category}>
+                        <Reveal key={category}>
                             <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">{category}</h3>
                             <div className="flex flex-wrap gap-2">
                                 {items.map((skill) => (
@@ -64,7 +65,7 @@ export default function AboutPage() {
                                     </span>
                                 ))}
                             </div>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </section>
@@ -74,13 +75,13 @@ export default function AboutPage() {
                 <h2 className="text-2xl font-bold mb-8 text-neutral-900 dark:text-neutral-50">Experience</h2>
                 <div className="relative border-l border-neutral-200 dark:border-neutral-800 ml-3 space-y-10">
                     {experience.map((item, idx) => (
-                        <div key={idx} className="pl-8 relative">
+                        <Reveal key={idx} className="pl-8 relative">
                             <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
                             <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-50">{item.role}</h3>
                             <p className="text-neutral-800 dark:text-neutral-200">{item.company}</p>
                             <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">{item.period}</p>
                             <p className="text-sm text-neutral-500 dark:text-neutral-400">{item.location}</p>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </section>
@@ -90,7 +91,7 @@ export default function AboutPage() {
                 <h2 className="text-2xl font-bold mb-8 text-neutral-900 dark:text-neutral-50">Education</h2>
                 <div className="space-y-8">
                     {education.map((item, idx) => (
-                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-x-4 gap-y-1">
+                        <Reveal key={idx} className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-x-4 gap-y-1">
                             <div>
                                 <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-50">{item.degree}</h3>
                             </div>
@@ -103,7 +104,7 @@ export default function AboutPage() {
                             <div className="text-right">
                                 <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">{item.details}</p>
                             </div>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </section>

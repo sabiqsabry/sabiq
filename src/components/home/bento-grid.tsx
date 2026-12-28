@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal"
 import { FeaturedProjectsCard } from "./cards/featured-projects-card"
 import { LocationCard } from "./cards/location-card"
 import { SocialsCard } from "./cards/socials-card"
@@ -10,31 +11,31 @@ export function BentoGrid() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[minmax(180px,auto)]">
 
             {/* Row 1 & 2 Left - Featured Projects (Large) */}
-            <div className="col-span-2 md:col-span-2 row-span-2">
+            <Reveal className="col-span-2 md:col-span-2 row-span-2" delay={0}>
                 <FeaturedProjectsCard />
-            </div>
+            </Reveal>
 
             {/* Row 1 & 2 Right - Location (Medium/Large) */}
-            <div className="col-span-2 md:col-span-2 row-span-2">
+            <Reveal className="col-span-2 md:col-span-2 row-span-2" delay={60}>
                 <LocationCard />
-            </div>
+            </Reveal>
 
             {/* Row 3 - Four Small Cards */}
-            <div className="col-span-1 md:col-span-1 row-span-1">
+            <Reveal className="col-span-1 md:col-span-1 row-span-1" delay={0}>
                 <SocialsCard />
-            </div>
+            </Reveal>
 
-            <div className="col-span-1 md:col-span-1 row-span-1">
+            <Reveal className="col-span-1 md:col-span-1 row-span-1" delay={60}>
                 <CalendarCard />
-            </div>
+            </Reveal>
 
-            <div className="col-span-1 md:col-span-1 row-span-1">
+            <Reveal className="col-span-1 md:col-span-1 row-span-1" delay={120}>
                 <AboutCard />
-            </div>
+            </Reveal>
 
-            <div className="col-span-1 md:col-span-1 row-span-1">
+            <Reveal className="col-span-1 md:col-span-1 row-span-1" delay={180}>
                 <AwardsCard />
-            </div>
+            </Reveal>
 
         </div>
     )

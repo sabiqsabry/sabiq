@@ -124,15 +124,16 @@ export function Header() {
                         className="fixed inset-0 z-40 bg-white dark:bg-neutral-950 pt-24 px-6 min-[820px]:hidden"
                     >
                         <nav className="flex flex-col gap-4 text-2xl font-medium">
-                            {navItems.map((item) => {
+                            {navItems.map((item, i) => {
                                 const isActive = isCurrent(pathname, item.href)
                                 return (
                                     <Link
                                         key={item.href}
+                                        style={{ "--arrive-delay": `${i * 40}ms` } as React.CSSProperties}
                                         href={item.href}
                                         onClick={() => setMobileMenuOpen(false)}
                                         className={cn(
-                                            "py-2 border-b border-neutral-100 dark:border-neutral-800 transition-colors",
+                                            "arrive py-2 border-b border-neutral-100 dark:border-neutral-800 transition-colors",
                                             isActive
                                                 ? "text-neutral-900 dark:text-neutral-50"
                                                 : "text-neutral-500 dark:text-neutral-400"
@@ -143,9 +144,10 @@ export function Header() {
                                 )
                             })}
                             <Link
+                                style={{ "--arrive-delay": `${navItems.length * 40}ms` } as React.CSSProperties}
                                 href="/contact"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="py-2 text-neutral-500 dark:text-neutral-400 border-b border-neutral-100 dark:border-neutral-800"
+                                className="arrive py-2 text-neutral-500 dark:text-neutral-400 border-b border-neutral-100 dark:border-neutral-800"
                             >
                                 Contact
                             </Link>

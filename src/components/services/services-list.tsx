@@ -1,6 +1,7 @@
 "use client"
 
 import { ServiceCard } from "@/components/services/service-card";
+import { Reveal } from "@/components/motion/reveal";
 import { Brain, Code, Smartphone } from "lucide-react";
 
 const services = [
@@ -46,7 +47,9 @@ export function ServicesList() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 mb-12">
             {services.map((service, idx) => (
-                <ServiceCard key={idx} {...service} />
+                <Reveal key={idx} className="h-full" delay={idx * 60}>
+                    <ServiceCard {...service} />
+                </Reveal>
             ))}
         </div>
     );

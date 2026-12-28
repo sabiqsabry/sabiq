@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getPosts } from "@/lib/blog";
 import { PostCard } from "@/components/blog/post-card";
+import { Reveal } from "@/components/motion/reveal";
 import { CtaSection } from "@/components/cta-section";
 
 export function generateMetadata(): Metadata {
@@ -28,11 +29,15 @@ export default function BlogPage() {
 
             {latest ? (
                 <div className="space-y-6">
-                    <PostCard post={latest} featured />
+                    <Reveal>
+                        <PostCard post={latest} featured />
+                    </Reveal>
                     {rest.length > 0 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {rest.map((post) => (
-                                <PostCard key={post.slug} post={post} />
+                            {rest.map((post, i) => (
+                                <Reveal key={post.slug} delay={(i % 3) * 60}>
+                                    <PostCard post={post} />
+                                </Reveal>
                             ))}
                         </div>
                     )}

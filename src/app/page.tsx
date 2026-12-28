@@ -13,7 +13,7 @@ const person = {
   name: "Sabiq Sabry",
   url: SITE_URL,
   image: `${SITE_URL}/assets/sabiq-profile.png`,
-  jobTitle: "Forward Deployed Engineer",
+  jobTitle: "GTM Engineer",
   sameAs: [
     "https://github.com/sabiqsabry",
     "https://linkedin.com/in/sabiqsabry",

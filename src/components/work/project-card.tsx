@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ArrowRight, type LucideIcon } from "lucide-react"
 import { ProjectThumbnail } from "@/components/work/project-thumbnail"
-import { memo, useEffect, useRef, useState } from "react"
+import { memo } from "react"
+import { Reveal } from "@/components/motion/reveal"
 
 interface ProjectCardProps {
     title: string
@@ -14,35 +15,13 @@ interface ProjectCardProps {
     icon?: LucideIcon
     index?: number
     href?: string
-    priority?: boolean
+    /** Milliseconds, so cards in a row arrive one after another */
+    delay?: number
 }
 
-export const ProjectCard = memo(function ProjectCard({ title, category, description, icon, index, href, priority = false }: ProjectCardProps) {
-    const [isVisible, setIsVisible] = useState(priority)
-    const cardRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        if (priority || !cardRef.current) return
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true)
-                    observer.disconnect()
-                }
-            },
-            { threshold: 0.1, rootMargin: "50px" }
-        )
-
-        observer.observe(cardRef.current)
-        return () => observer.disconnect()
-    }, [priority])
-
+export const ProjectCard = memo(function ProjectCard({ title, category, description, icon, index, href, delay }: ProjectCardProps) {
     return (
-        <div 
-            ref={cardRef}
-            className={`transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-        >
+        <Reveal className="h-full" delay={delay}>
             <Card className="overflow-hidden group hover:border-neutral-300 dark:hover:border-neutral-700 hover-lift h-full flex flex-col">
                 <ProjectThumbnail category={category} icon={icon} index={index} className="h-48 w-full flex-shrink-0" />
 
@@ -72,6 +51,6 @@ export const ProjectCard = memo(function ProjectCard({ title, category, descript
                     </div>
                 </div>
             </Card>
-        </div>
+        </Reveal>
     )
 })

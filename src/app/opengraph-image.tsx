@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Sabiq Sabry, Forward Deployed Engineer";
+export const alt = "Sabiq Sabry, GTM Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default async function Image() {
                     <div style={{ display: "flex", flexDirection: "column", color: "#171717" }}>
                         <div style={{ fontSize: 30, letterSpacing: 6 }}>SABIQSABRY</div>
                         <div style={{ display: "flex", flexDirection: "column", fontSize: 76, marginTop: 40, lineHeight: 1.1 }}>
-                            <span>Forward Deployed</span>
+                            <span>GTM</span>
                             <span>Engineer</span>
                         </div>
                         <div style={{ fontSize: 32, color: "#737373", marginTop: 32 }}>sabiq.dev</div>

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { Reveal } from "@/components/motion/reveal"
 import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone } from "lucide-react"
 import { Product, Platform } from "./products-data"
 import { ProductScreenshot } from "./product-screenshot"
@@ -55,19 +55,14 @@ export function ProductCard({ product }: ProductCardProps) {
 
     return (
         // The anchor sits on a plain wrapper, not on the animated element: a
-        // browser scrolling to #id measures the rendered box, so the fade-in's
-        // 24px rise would land every deep link 24px high, under the header.
+        // browser scrolling to #id measures the rendered box, so the arrival
+        // rise would land every deep link low or high by that much.
         <div
             id={product.id}
             className="scroll-mt-28 rounded-2xl target:ring-2 target:ring-neutral-400/60"
         >
-        <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden"
-        >
+        <Reveal>
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden">
             {/* Top section: screenshot first on mobile, beside the details on desktop */}
             <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Screenshot */}
@@ -164,7 +159,7 @@ export function ProductCard({ product }: ProductCardProps) {
                                     <Link
                                         key={key}
                                         href={dl.url}
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 press"
                                     >
                                         <Icon className="h-3.5 w-3.5" />
                                         {dl.label}
@@ -178,7 +173,7 @@ export function ProductCard({ product }: ProductCardProps) {
                                     href={dl.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 press"
                                 >
                                     <Icon className="h-3.5 w-3.5" />
                                     {dl.label}
@@ -188,7 +183,7 @@ export function ProductCard({ product }: ProductCardProps) {
                                     key={key}
                                     href={dl.url}
                                     download
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 transition-opacity"
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 text-sm font-medium hover:opacity-90 press"
                                 >
                                     <Icon className="h-3.5 w-3.5" />
                                     {dl.label}
@@ -240,7 +235,8 @@ export function ProductCard({ product }: ProductCardProps) {
                 </ul>
             </div>
 
-        </motion.div>
+        </div>
+        </Reveal>
         </div>
     )
 }
