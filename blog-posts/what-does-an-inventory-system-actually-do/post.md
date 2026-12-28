@@ -5,7 +5,6 @@ date: 2026-12-22
 tags: ["Business systems","Inventory","Small business","Operations"]
 cover: "cover.jpg"
 coverAlt: "2 phones showing stock and overview screens with made-up data"
-draft: true
 seoTitle: "What does an inventory system actually do?"
 metaDescription: "A plain guide to inventory systems: stock movements, reserved items, low stock warnings, who owes what and how to start small."
 category: "Business systems"

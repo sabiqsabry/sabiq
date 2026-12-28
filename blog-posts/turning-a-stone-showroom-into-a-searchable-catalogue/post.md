@@ -5,7 +5,6 @@ date: 2026-12-24
 tags: ["Project showcase","Websites","Catalogue","Sri Lanka"]
 cover: "cover.jpg"
 coverAlt: "Stone samples beside the words from showroom to searchable catalogue"
-draft: true
 seoTitle: "Building an online product catalogue: a case study"
 metaDescription: "How a Colombo stone showroom got a catalogue visitors can explore by material, colour and use, and tips for your own product range."
 category: "Project showcase"
