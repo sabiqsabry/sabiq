@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ProductsList } from "@/components/products/products-list";
 import { CtaSection } from "@/components/cta-section";
 
-export const metadata = pageMetadata("/products", "Apps and Tools | Sabiq Sabry", "buddi, blankr., snipilo, Drive or Ride? and Mermaid on Steroids: apps and web tools built by Sabiq Sabry.");
+export const metadata = pageMetadata("/products", "Apps and Tools | Sabiq Sabry", "snipilo, buddi, blankr., Drive or Ride? and Mermaid on Steroids: apps and web tools built by Sabiq Sabry.");
 
 export default function ProductsPage() {
     return (

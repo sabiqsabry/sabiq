@@ -70,7 +70,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 <div className="flex items-center p-4 sm:p-6 lg:p-8 lg:order-2 lg:col-span-7 bg-neutral-50 dark:bg-neutral-950/60 border-b lg:border-b-0 lg:border-l border-neutral-100 dark:border-neutral-800">
                     <ProductScreenshot
                         shots={[
-                            { src: `/products/${product.id}/preview`, alt: product.previewAlt, focus: product.previewFocus },
+                            { src: product.preview ?? `/products/${product.id}/preview`, alt: product.previewAlt, focus: product.previewFocus },
                             ...(product.gallery ?? []),
                         ]}
                     />
