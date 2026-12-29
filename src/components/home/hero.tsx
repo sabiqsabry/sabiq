@@ -43,7 +43,7 @@ export function Hero() {
                         ))}
                     </h1>
                     <p className="arrive text-lg md:text-xl text-neutral-500 dark:text-neutral-400" style={delay(320)}>
-                        I build AI systems that think - from data to intelligence.
+                        I build the AI systems and tools that help businesses find, win and keep customers.
                     </p>
                 </div>
 

@@ -5,6 +5,8 @@ import { SocialsCard } from "./cards/socials-card"
 import { CalendarCard } from "./cards/calendar-card"
 import { AboutCard } from "./cards/about-card"
 import { AwardsCard } from "./cards/awards-badge"
+import { ProductsCard } from "./cards/products-card"
+import { BlogCard } from "./cards/blog-card"
 
 export function BentoGrid() {
     return (
@@ -35,6 +37,15 @@ export function BentoGrid() {
 
             <Reveal className="col-span-1 md:col-span-1 row-span-1" delay={180}>
                 <AwardsCard />
+            </Reveal>
+
+            {/* Row 4 - Products and Blog */}
+            <Reveal className="col-span-2 md:col-span-2" delay={0}>
+                <ProductsCard />
+            </Reveal>
+
+            <Reveal className="col-span-2 md:col-span-2" delay={60}>
+                <BlogCard />
             </Reveal>
 
         </div>

@@ -41,7 +41,8 @@ export const ProjectCard = memo(function ProjectCard({ title, category, descript
                         <Button
                             variant="ghost"
                             size="sm"
-                            className="opacity-0 group-hover:opacity-100 transition-opacity -translate-x-2 group-hover:translate-x-0"
+                            // Hidden until hover only where there is a mouse; always visible on touch screens
+                            className="transition [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:-translate-x-2 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:translate-x-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-focus-within:translate-x-0"
                             asChild
                         >
                             <Link href={href ?? "#"} target="_blank" rel="noreferrer">
