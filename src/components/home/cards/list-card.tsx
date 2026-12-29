@@ -20,7 +20,7 @@ export function ListCard({ title, href, rows, wideImages }: ListCardProps) {
                     View All <ArrowRight className="w-3 h-3" />
                 </Link>
             </div>
-            <ul className="flex flex-1 flex-col justify-center gap-4">
+            <ul className="flex flex-1 flex-col justify-center gap-2">
                 {rows.map((row) => (
                     <li key={row.key}>
                         <Link href={row.href} className="group -mx-2 flex items-center gap-3 lg:gap-4 rounded-xl p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-colors">

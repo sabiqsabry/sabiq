@@ -1,10 +1,10 @@
 import { formatDate, getPosts } from "@/lib/blog"
 import { ListCard } from "./list-card"
 
-/** Two newest published articles. Server only, as it reads the posts from disk. */
+/** Three newest published articles. Server only, as it reads the posts from disk. */
 export function BlogCard() {
     const rows = getPosts()
-        .slice(0, 2)
+        .slice(0, 3)
         .map((post) => ({
             key: post.slug,
             href: `/blog/${post.slug}`,
