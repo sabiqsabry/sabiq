@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Reveal } from "@/components/motion/reveal"
-import { Check, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone } from "lucide-react"
+import { Check, Chrome, Link2, Github, Globe, Monitor, ShieldCheck, Smartphone } from "lucide-react"
 import { Product, Platform } from "./products-data"
 import { ProductScreenshot } from "./product-screenshot"
 
@@ -32,6 +32,7 @@ const platformConfig: Record<Platform, { label: string; color: string; Icon: Rea
     ios: { label: "iOS", color: "bg-sky-500 text-white", Icon: AppleIcon },
     android: { label: "Android", color: "bg-green-600 text-white", Icon: Smartphone },
     web: { label: "Web", color: "bg-violet-600 text-white", Icon: Globe },
+    chrome: { label: "Chrome", color: "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900", Icon: Chrome },
     devtool: { label: "Developer Tool", color: "bg-amber-500 text-white", Icon: Monitor },
     diagramming: { label: "Diagramming", color: "bg-teal-600 text-white", Icon: Monitor },
 }

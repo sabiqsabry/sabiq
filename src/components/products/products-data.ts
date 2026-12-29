@@ -1,4 +1,4 @@
-export type Platform = "mac" | "windows" | "ios" | "android" | "web" | "devtool" | "diagramming";
+export type Platform = "mac" | "windows" | "ios" | "android" | "web" | "devtool" | "diagramming" | "chrome";
 
 export interface DownloadLink {
     platform: Platform;
@@ -146,6 +146,67 @@ export const products: Product[] = [
             },
         ],
         developer: "Sabiq Sabry - novusian",
+    },
+    {
+        id: "snipilo",
+        name: "snipilo",
+        tagline: "Screenshots and screen recording that stay on your computer.",
+        description:
+            "snipilo is a Chrome extension that takes screenshots and records your screen, then keeps everything on your own computer. Capture a full page, an area or a single element, mark it up and redact what should stay private, or record a tab, window or camera and trim it afterwards. No account, no uploads, no subscription.",
+        icon: "/products/snipilo/icon.png",
+        previewAlt: "snipilo's editor with a box, an arrow and a redaction on a captured page",
+        previewFocus: 0.3,
+        gallery: [
+            { src: "/products/snipilo/gallery/library", alt: "snipilo: Library of captures" },
+            { src: "/products/snipilo/gallery/popup", alt: "snipilo: Capture menu" },
+        ],
+        features: [
+            "Full scrolling page, visible area, selected area or a single element",
+            "Crop, arrows, shapes, text, numbered steps, blur and solid redaction",
+            "Record a tab, screen or camera, with microphone and system audio",
+            "Trim, cut, crop, change speed and compress recordings",
+            "Export PNG, JPEG, WebP or PDF, and WebM or MP4 video",
+            "Local library with folders and search - no account, no uploads",
+        ],
+        platforms: ["chrome"],
+        // Swap for the Chrome Web Store link once it is published
+        downloads: [{ platform: "chrome", url: "", label: "Chrome extension coming soon", comingSoon: true }],
+        developer: "Sabiq Sabry - novusian",
+        privacyPolicy: `## Summary
+snipilo captures screenshots and records your screen, camera and microphone, only when you ask it to. Everything it captures stays on your device. Effective date: 29 December 2026.
+
+## What snipilo handles
+All of this is kept in the extension's storage on your device:
+
+* Screenshots of web pages, windows or screens, when you start a capture
+* Screen, camera, microphone and tab or system audio recordings, while you record
+* The title and address of the captured page, saved with each capture for naming and search
+* Your settings and folder names
+
+## What snipilo does not do
+It has no server, account, analytics, telemetry, advertising or remote code. It does not send your captures, browsing activity or any other data anywhere, and it does not sell or share data with third parties.
+
+Files leave the extension only when you export them: download, copy, print, save to a folder you chose, or create a backup. What happens to them afterwards is up to you. If the folder you choose is synced by another service, such as iCloud Drive or Dropbox, that service will upload them.
+
+## Retention and deletion
+Captures stay until you delete them. Uninstalling snipilo deletes its library, so back up or export anything you want to keep first.
+
+An edited or redacted screenshot keeps its unedited original until you choose "Delete original", and backups include unedited originals.
+
+If you turn on automatic export to a folder, each new capture is copied there before you can redact it, and snipilo never updates or removes those copies.
+
+When you select an area on a page where snipilo cannot draw, such as a browser page or a PDF, it first saves a temporary picture of the visible part. It is deleted as soon as the cropping page opens, or at a later browser start if that page never opens.
+
+snipilo is not available in Incognito windows.
+
+## Permissions
+Optional permissions are requested only when a feature needs them, and you can revoke them in Chrome at any time.
+
+## Limited Use
+snipilo's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+
+## Contact
+sabiqsabry48@gmail.com`,
     },
     {
         id: "drive-or-ride",
