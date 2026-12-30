@@ -1,4 +1,4 @@
-export type Platform = "mac" | "windows" | "ios" | "android" | "web" | "devtool" | "diagramming" | "chrome";
+export type Platform = "mac" | "windows" | "ios" | "android" | "web" | "devtool" | "diagramming" | "chrome" | "firefox";
 
 export interface DownloadLink {
     platform: Platform;
@@ -49,7 +49,7 @@ export const products: Product[] = [
         name: "snipilo",
         tagline: "Screenshots and screen recording that stay on your computer.",
         description:
-            "snipilo is a Chrome extension that takes screenshots and records your screen, then keeps everything on your own computer. Capture a full page, an area or a single element, mark it up and redact what should stay private, or record a tab, window or camera and trim it afterwards. No account, no uploads, no subscription.",
+            "snipilo is a Chrome and Firefox extension that takes screenshots and records your screen, then keeps everything on your own computer. Capture a full page, an area or a single element, mark it up and redact what should stay private, or record a tab, window or camera and trim it afterwards. No account, no uploads, no subscription.",
         icon: "/products/snipilo/icon-full.png",
         preview: "/products/snipilo/capture-menu",
         previewAlt: "snipilo's capture menu: full page, area, element, screen or window",
@@ -66,9 +66,12 @@ export const products: Product[] = [
             "Export PNG, JPEG, WebP or PDF, and WebM or MP4 video",
             "Local library with folders and search - no account, no uploads",
         ],
-        platforms: ["chrome"],
-        downloads: [{ platform: "chrome", url: "https://chromewebstore.google.com/detail/snipilo-screenshot-screen/jjeiekdmphaccigjmpkndcfndcmpjdff", label: "Add to Chrome", external: true }],
-        comingSoon: "Firefox and Safari coming soon",
+        platforms: ["chrome", "firefox"],
+        downloads: [
+            { platform: "chrome", url: "https://chromewebstore.google.com/detail/snipilo-screenshot-screen/jjeiekdmphaccigjmpkndcfndcmpjdff", label: "Add to Chrome", external: true },
+            { platform: "firefox", url: "https://addons.mozilla.org/en-GB/firefox/addon/snipilo-screenshot-screen-reco/", label: "Add to Firefox", external: true },
+        ],
+        comingSoon: "Safari coming soon",
         developer: "Sabiq Sabry - novusian",
         privacyPolicy: `## Summary
 snipilo captures screenshots and records your screen, camera and microphone, only when you ask it to. Everything it captures stays on your device. Effective date: 30 December 2026.
