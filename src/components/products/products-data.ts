@@ -72,40 +72,59 @@ export const products: Product[] = [
         comingSoon: "Firefox and Safari coming soon",
         developer: "Sabiq Sabry - novusian",
         privacyPolicy: `## Summary
-snipilo captures screenshots and records your screen, camera and microphone, only when you ask it to. Everything it captures stays on your device. Effective date: 29 December 2026.
+snipilo captures screenshots and records your screen, camera and microphone, only when you ask it to. Everything it captures stays on your device. Effective date: 30 December 2026.
+
+This policy covers snipilo for Chrome, Firefox and Safari. Tab recording, tab or system audio and saving to a folder of your choice are available only in Chrome. Firefox and Safari can save copies to one fixed folder, described below.
 
 ## What snipilo handles
 All of this is kept in the extension's storage on your device:
 
 * Screenshots of web pages, windows or screens, when you start a capture
-* Screen, camera, microphone and tab or system audio recordings, while you record
+* Screen, camera, microphone and (in Chrome) tab or system audio recordings, while you record
 * The title and address of the captured page, saved with each capture for naming and search
-* Your settings and folder names
+* Your settings and folder names, when you change them
 
 ## What snipilo does not do
 It has no server, account, analytics, telemetry, advertising or remote code. It does not send your captures, browsing activity or any other data anywhere, and it does not sell or share data with third parties.
 
-Files leave the extension only when you export them: download, copy, print, save to a folder you chose, or create a backup. What happens to them afterwards is up to you. If the folder you choose is synced by another service, such as iCloud Drive or Dropbox, that service will upload them.
+Files leave the extension only when you export them (download, copy, print, save to a folder, or create a backup), or through automatic copying to a folder, if you turn it on. What happens to them afterwards is up to you.
+
+Where folder copies go:
+* Chrome: the folder you choose.
+* Firefox: a "snipilo" folder inside the folder Firefox downloads to (usually Downloads). Another folder cannot be chosen.
+* Safari: ~/Downloads/snipilo, the "snipilo" folder inside your Mac account's Downloads folder. Another folder cannot be chosen. The extension hands the file to the snipilo app on your Mac, which writes it there; nothing is sent over a network.
+
+Existing files are never overwritten. If the folder is synced by another service, such as iCloud Drive or Dropbox, that service will upload the copies.
 
 ## Retention and deletion
-Captures stay until you delete them. Uninstalling snipilo deletes its library, so back up or export anything you want to keep first.
+When you select an area on a page where snipilo cannot draw, such as a browser page or a PDF, it first saves a temporary picture of the visible part, which is deleted as soon as the cropping page opens. If that page never opens, the copy is removed at a later browser start.
+
+Captures stay until you delete them. Deleting a capture removes it from extension storage. Uninstalling snipilo deletes its library, so back up or export anything you want to keep first.
 
 An edited or redacted screenshot keeps its unedited original until you choose "Delete original", and backups include unedited originals.
 
-If you turn on automatic export to a folder, each new capture is copied there before you can redact it, and snipilo never updates or removes those copies.
+If you turn on automatic copying to a folder, each new capture is copied there as soon as the open library sees it, before you can crop or redact it. snipilo never updates or removes those copies, and they stay when you delete the capture or uninstall snipilo.
 
-When you select an area on a page where snipilo cannot draw, such as a browser page or a PDF, it first saves a temporary picture of the visible part. It is deleted as soon as the cropping page opens, or at a later browser start if that page never opens.
-
-snipilo is not available in Incognito windows.
+snipilo is not available in Chrome's Incognito windows or Firefox's private windows. In Safari, it runs in Private Browsing only if you allow that in Safari's settings.
 
 ## Permissions
-Optional permissions are requested only when a feature needs them, and you can revoke them in Chrome at any time.
+
+* activeTab: capture or record the tab you are on, after you click snipilo or press its shortcut.
+* scripting: show the area and element selector, scroll the page for full-page captures and show recording controls.
+* storage and unlimitedStorage: keep your settings and captures on your device.
+* clipboardWrite: copy a screenshot when you ask.
+* tabCapture (optional, Chrome): record the current tab with its audio.
+* downloads (optional, Firefox): save copies of captures into the "snipilo" folder in your downloads folder. snipilo asks for it when you first turn on automatic copying or save to that folder.
+* nativeMessaging (Safari): pass those copies to the snipilo app that contains the extension. It talks to no other program.
+* Access to all sites (optional): capture several tabs at once and keep recording controls after navigation.
+
+Optional permissions are requested only when a feature needs them, and you can revoke them in your browser at any time.
 
 ## Limited Use
-snipilo's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+In Chrome, snipilo's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
 ## Contact
-sabiqsabry48@gmail.com`,
+Questions or problems: sabiqsabry48@gmail.com`,
     },
     {
         id: "buddi",
