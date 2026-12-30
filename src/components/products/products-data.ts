@@ -116,7 +116,7 @@ snipilo is not available in Chrome's Incognito windows or Firefox's private wind
 * tabCapture (optional, Chrome): record the current tab with its audio.
 * downloads (optional, Firefox): save copies of captures into the "snipilo" folder in your downloads folder. snipilo asks for it when you first turn on automatic copying or save to that folder.
 * nativeMessaging (Safari): pass those copies to the snipilo app that contains the extension. It talks to no other program.
-* Access to all sites (optional): capture several tabs at once and keep recording controls after navigation.
+* Access to all sites (optional): let full-page and selected-area captures scroll content a page embeds from another site, capture several tabs at once and keep recording controls after navigation.
 
 Optional permissions are requested only when a feature needs them, and you can revoke them in your browser at any time.
 
@@ -124,7 +124,7 @@ Optional permissions are requested only when a feature needs them, and you can r
 In Chrome, snipilo's use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
 ## Contact
-Questions or problems: sabiqsabry48@gmail.com`,
+Questions or problems: https://sabiq.dev/products#snipilo`,
     },
     {
         id: "buddi",
