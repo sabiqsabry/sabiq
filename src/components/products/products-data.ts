@@ -69,6 +69,7 @@ export const products: Product[] = [
         platforms: ["chrome"],
         // Swap for the Chrome Web Store link once it is published
         downloads: [{ platform: "chrome", url: "", label: "Chrome extension coming soon", comingSoon: true }],
+        comingSoon: "Firefox and Safari coming soon",
         developer: "Sabiq Sabry - novusian",
         privacyPolicy: `## Summary
 snipilo captures screenshots and records your screen, camera and microphone, only when you ask it to. Everything it captures stays on your device. Effective date: 29 December 2026.
