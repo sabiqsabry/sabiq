@@ -67,8 +67,7 @@ export const products: Product[] = [
             "Local library with folders and search - no account, no uploads",
         ],
         platforms: ["chrome"],
-        // Swap for the Chrome Web Store link once it is published
-        downloads: [{ platform: "chrome", url: "", label: "Chrome extension coming soon", comingSoon: true }],
+        downloads: [{ platform: "chrome", url: "https://chromewebstore.google.com/detail/snipilo-screenshot-screen/jjeiekdmphaccigjmpkndcfndcmpjdff", label: "Add to Chrome", external: true }],
         comingSoon: "Firefox and Safari coming soon",
         developer: "Sabiq Sabry - novusian",
         privacyPolicy: `## Summary
