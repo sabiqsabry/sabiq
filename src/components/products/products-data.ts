@@ -69,7 +69,7 @@ export const products: Product[] = [
         platforms: ["chrome", "firefox"],
         downloads: [
             { platform: "chrome", url: "https://chromewebstore.google.com/detail/snipilo-screenshot-screen/jjeiekdmphaccigjmpkndcfndcmpjdff", label: "Add to Chrome", external: true },
-            { platform: "firefox", url: "https://addons.mozilla.org/en-GB/firefox/addon/snipilo-screenshot-screen-reco/", label: "Add to Firefox", external: true },
+            { platform: "firefox", url: "https://addons.mozilla.org/en-GB/firefox/addon/snipilo/", label: "Add to Firefox", external: true },
         ],
         comingSoon: "Safari coming soon",
         developer: "Sabiq Sabry - novusian",
